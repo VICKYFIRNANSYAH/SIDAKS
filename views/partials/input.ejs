@@ -1,0 +1,21 @@
+<%# Satu input sesuai jenis field. Variabel: f, nama, nilai, opsi, id %>
+<% var wajib = f.required ? 'required' : ''; %>
+<% if (f.type === 'textarea') { %>
+  <textarea class="form-control" id="<%= id %>" name="<%= nama %>" rows="2" <%= wajib %>><%= nilai %></textarea>
+<% } else if (f.type === 'number') { %>
+  <input type="number" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" step="<%= f.int ? 1 : 'any' %>" <% if (f.min !== undefined) { %>min="<%= f.min %>"<% } %> <% if (f.max !== undefined) { %>max="<%= f.max %>"<% } %> <%= wajib %>>
+<% } else if (f.type === 'date') { %>
+  <input type="date" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" <%= wajib %>>
+<% } else if (f.type === 'select') { %>
+  <select class="form-select" id="<%= id %>" name="<%= nama %>" <%= wajib %>>
+    <option value="">-- pilih --</option>
+    <% f.options.forEach(function (o) { %><option value="<%= o %>" <%= String(nilai) === o ? 'selected' : '' %>><%= o %></option><% }); %>
+  </select>
+<% } else if (f.type === 'ref') { %>
+  <select class="form-select" id="<%= id %>" name="<%= nama %>" <%= wajib %>>
+    <option value="">-- pilih <%= KOLEKSI[f.ref].judul.toLowerCase() %> --</option>
+    <% (opsi[f.ref] || []).forEach(function (o) { %><option value="<%= o.value %>" <%= String(nilai) === String(o.value) ? 'selected' : '' %>><%= o.label %></option><% }); %>
+  </select>
+<% } else { %>
+  <input type="text" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" <% if (f.max) { %>maxlength="<%= f.max %>"<% } %> <% if (f.pattern) { %>pattern="<%= f.pattern %>" title="<%= f.polaPesan || '' %>"<% } %> <%= wajib %>>
+<% } %>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SIDAKS (Sistem Informasi Distribusi Katering Sekolah) berbasis MongoDB">
+  <title><%= judul %> | SIDAKS</title>
+  <script>
+    (function () {
+      var m = window.matchMedia('(prefers-color-scheme: dark)');
+      var set = function () { document.documentElement.setAttribute('data-bs-theme', m.matches ? 'dark' : 'light'); };
+      set(); m.addEventListener('change', set);
+    })();
+  </script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d6b47'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23fff' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/vendor/font/plus-jakarta-sans/index.css">
+  <link rel="stylesheet" href="/vendor/font/jetbrains-mono/index.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+<a class="lewati btn btn-primary" href="#konten">Lewati ke konten</a>
+<div class="kerangka">
+  <aside class="sidebar" aria-label="Navigasi utama">
+    <a href="/" class="brand">
+      <span class="brand-logo" aria-hidden="true">SK</span>
+      <span><b>SIDAKS</b><small>Distribusi Katering Sekolah</small></span>
+    </a>
+    <nav>
+      <ul class="menu">
+        <li><a href="/" class="<%= aktif === '' ? 'aktif' : '' %>" <%- aktif === '' ? 'aria-current="page"' : '' %>><i class="bi bi-house"></i>Beranda</a></li>
+      </ul>
+      <% ['Master', 'Transaksi'].forEach(function (grup) { %>
+        <div class="nav-grup"><%= grup === 'Master' ? 'Data master' : 'Transaksi' %></div>
+        <ul class="menu">
+          <% Object.entries(KOLEKSI).filter(function (e) { return e[1].grup === grup; }).forEach(function (e) { %>
+            <li><a href="/<%= e[0] %>" class="<%= aktif === e[0] ? 'aktif' : '' %>" <%- aktif === e[0] ? 'aria-current="page"' : '' %>><i class="bi <%= e[1].ikon %>"></i><%= e[1].judul %></a></li>
+          <% }); %>
+        </ul>
+      <% }); %>
+    </nav>
+    <div class="side-bawah">Database: <code><%= NAMA_DB %></code></div>
+  </aside>
+  <div class="tirai"></div>
+  <main class="isi" id="konten">
+    <div class="wadah">
+      <button type="button" class="btn btn-lembut btn-sm tombol-menu"><i class="bi bi-list"></i>Menu</button>

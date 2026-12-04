@@ -1,0 +1,11 @@
+<%- include('partials/atas') %>
+<div class="galat">
+  <div class="kode-galat"><%= judul === 'Tidak ditemukan' ? '404' : '500' %></div>
+  <h1 class="h3"><%= judul %></h1>
+  <p class="text-muted"><%= pesanError %></p>
+  <div class="d-flex gap-2 mt-4">
+    <a href="/" class="btn btn-primary">Ke beranda</a>
+    <a href="javascript:history.back()" class="btn btn-lembut">Kembali</a>
+  </div>
+</div>
+<%- include('partials/bawah') %>

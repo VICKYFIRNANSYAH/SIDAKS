@@ -1,0 +1,73 @@
+<%- include('partials/atas') %>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><a href="/<%= kol %>"><%= cfg.judul %></a><i class="bi bi-chevron-right"></i><span><%= d._id %></span></div>
+<header class="kepala">
+  <div>
+    <h1><%= cfg.judul %> <span class="kode fs-5 ms-1 align-middle"><%= d._id %></span></h1>
+    <p><%= cfg.labelField && d[cfg.labelField] ? d[cfg.labelField] : cfg.keterangan %></p>
+  </div>
+  <div class="d-flex flex-wrap gap-2">
+    <a href="/<%= kol %>" class="btn btn-lembut"><i class="bi bi-arrow-left me-1"></i>Daftar</a>
+    <form method="post" action="/<%= kol %>/<%= encodeURIComponent(d._id) %>/hapus" class="d-inline form-hapus" data-nama="<%= cfg.judul %> <%= d._id %>">
+      <button class="btn btn-hapus"><i class="bi bi-trash3 me-1"></i>Hapus</button>
+    </form>
+    <a href="/<%= kol %>/<%= encodeURIComponent(d._id) %>/ubah" class="btn btn-primary"><i class="bi bi-pencil-square me-1"></i>Ubah</a>
+  </div>
+</header>
+
+<section class="panel mb-3">
+  <div class="panel-kepala"><span><i class="bi bi-info-circle me-2 text-muted"></i>Informasi</span></div>
+  <div class="panel-isi">
+    <dl class="daftar-sifat">
+      <div><dt><%= cfg.idLabel %></dt><dd class="kode"><%= d._id %></dd></div>
+      <% cfg.fields.filter(function (f) { return f.type !== 'rows'; }).forEach(function (f) { %>
+        <div><dt><%= f.label %></dt><dd>
+          <% if (f.type === 'select' && /^status/.test(f.name)) { %><span class="lencana st-<%= String(d[f.name]).toLowerCase() %>"><%= tampil.format(f, d[f.name], peta) %></span>
+          <% } else if (f.type === 'bool') { %><span class="lencana <%= d[f.name] ? 'st-ya' : 'st-tidak' %>"><%= d[f.name] ? 'Aktif' : 'Nonaktif' %></span>
+          <% } else if (f.type === 'multiref') { %><% if (!(d[f.name] || []).length) { %>-<% } %><% (d[f.name] || []).forEach(function (x) { %><span class="tag"><%= ((peta[f.ref] && peta[f.ref][x]) || x).replace(/^\S+ - /, '') %></span><% }); %>
+          <% } else if (f.type === 'ref' && d[f.name]) { %><a href="/<%= f.ref %>/<%= encodeURIComponent(d[f.name]) %>"><%= tampil.format(f, d[f.name], peta) %></a>
+          <% } else { %><%= tampil.format(f, d[f.name], peta) %><% } %>
+        </dd></div>
+      <% }); %>
+      <% Object.keys(cfg.hitung || {}).forEach(function (k) { var h = cfg.hitung[k]; %>
+        <div><dt><%= h.label %></dt><dd class="sorotan"><%= h.rupiah ? tampil.rupiah(h.fn(d)) : h.fn(d) %></dd></div>
+      <% }); %>
+    </dl>
+  </div>
+</section>
+
+<% cfg.fields.filter(function (f) { return f.type === 'rows'; }).forEach(function (f) { var baris = d[f.name] || []; %>
+  <section class="panel mb-3">
+    <div class="panel-kepala"><span><i class="bi bi-list-ul me-2 text-muted"></i><%= f.label %></span><span class="lencana"><%= baris.length %> <%= f.satuan || 'item' %></span></div>
+    <% if (!baris.length) { %>
+      <div class="kosong py-4"><i class="bi bi-inbox"></i><p class="mb-0 mt-2">Belum ada <%= f.label.toLowerCase() %>.</p></div>
+    <% } else { %>
+    <div class="table-responsive">
+      <table class="table tabel">
+        <thead><tr><th style="width:3rem">#</th><% f.sub.forEach(function (s) { %><th><%= s.label %></th><% }); %></tr></thead>
+        <tbody>
+          <% baris.forEach(function (r, i) { %>
+            <tr><td class="text-muted"><%= i + 1 %></td><% f.sub.forEach(function (s) { %><td><%= tampil.format(s, r[s.name], peta) %></td><% }); %></tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+  </section>
+<% }); %>
+
+<section class="panel">
+  <div class="panel-kepala"><span><i class="bi bi-diagram-3 me-2 text-muted"></i>Dipakai oleh data lain</span></div>
+  <div class="panel-isi">
+    <% if (!rujukan.length) { %>
+      <span class="text-muted"><i class="bi bi-check2-circle me-1 text-success"></i>Tidak ada data lain yang merujuk dokumen ini, jadi dokumen ini boleh dihapus.</span>
+    <% } else { %>
+      <div class="d-flex flex-wrap gap-2 mb-2">
+        <% rujukan.forEach(function (r) { %>
+          <a href="/<%= r.kol %>" class="btn btn-lembut btn-sm"><i class="bi <%= KOLEKSI[r.kol].ikon %> me-1"></i><%= r.n %> <%= KOLEKSI[r.kol].judul %> <code class="ms-1"><%= r.field %></code></a>
+        <% }); %>
+      </div>
+      <div class="text-muted small"><i class="bi bi-lock me-1"></i>Dokumen ini tidak dapat dihapus selama masih dirujuk.</div>
+    <% } %>
+  </div>
+</section>
+<%- include('partials/bawah') %>

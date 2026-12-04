@@ -1,0 +1,80 @@
+<%- include('partials/atas') %>
+<%
+  var fmt = function (n) { return Number(n || 0).toLocaleString('id-ID'); };
+  var persen = angka.dikirim ? (angka.diterima / angka.dikirim * 100) : 0;
+  var totalDist = status.reduce(function (a, s) { return a + s.n; }, 0);
+  var fDist = KOLEKSI.distribusi.fields;
+%>
+<header class="kepala">
+  <div>
+    <h1>Ringkasan operasional</h1>
+    <p>Produksi dan distribusi porsi dari seluruh dapur, dihitung langsung dari database.</p>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/produksi/baru" class="btn btn-lembut">Catat produksi</a>
+    <a href="/distribusi/baru" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Catat distribusi</a>
+  </div>
+</header>
+
+<dl class="ringkasan">
+  <div><dt>Porsi diproduksi</dt><dd><%= fmt(angka.produksi) %></dd></div>
+  <div><dt>Porsi dikirim</dt><dd><%= fmt(angka.dikirim) %></dd></div>
+  <div><dt>Porsi diterima sekolah</dt><dd><%= fmt(angka.diterima) %></dd></div>
+  <div><dt>Tingkat penerimaan</dt><dd><%= persen.toLocaleString('id-ID', { maximumFractionDigits: 1 }) %><small> %</small></dd></div>
+</dl>
+
+<div class="dua-kolom">
+  <div class="tumpuk">
+    <section class="panel" aria-labelledby="h-status">
+      <div class="panel-kepala"><span id="h-status">Status distribusi</span><span class="text-muted fw-normal small"><%= totalDist %> pengiriman</span></div>
+      <div class="panel-isi">
+        <% if (totalDist) { %>
+          <div class="batang" role="img" aria-label="<%= status.map(function (s) { return s.nama + ' ' + s.n; }).join(', ') %>">
+            <% status.filter(function (s) { return s.n; }).forEach(function (s) { %><span class="w-<%= s.nama.toLowerCase() %>" style="flex:<%= s.n %>"></span><% }); %>
+          </div>
+        <% } %>
+        <ul class="legenda">
+          <% status.forEach(function (s) { %><li><i class="w-<%= s.nama.toLowerCase() %>"></i><%= s.nama %><b><%= s.n %></b></li><% }); %>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="h-terbaru">
+      <div class="panel-kepala"><span id="h-terbaru">Distribusi terbaru</span><a href="/distribusi">Lihat semua</a></div>
+      <% if (!terbaru.length) { %>
+        <div class="kosong"><p class="mb-3">Belum ada distribusi yang dicatat.</p><a href="/distribusi/baru" class="btn btn-primary btn-sm">Catat distribusi</a></div>
+      <% } else { %>
+      <div class="table-responsive">
+        <table class="table tabel">
+          <thead><tr><th>No.</th><th>Tanggal</th><th>Sekolah</th><th class="text-end">Dikirim</th><th class="text-end">Diterima</th><th>Status</th></tr></thead>
+          <tbody>
+            <% terbaru.forEach(function (d) { %>
+              <tr>
+                <td><a class="kode" href="/distribusi/<%= encodeURIComponent(d._id) %>"><%= d._id %></a></td>
+                <td><%= tampil.tgl(d.tanggal_distribusi) %></td>
+                <td class="text-body"><%= d.nama_sekolah || d.npsn %></td>
+                <td class="text-end"><%= fmt(d.jumlah_dikirim) %></td>
+                <td class="text-end"><%= d.jumlah_diterima == null ? '-' : fmt(d.jumlah_diterima) %></td>
+                <td><span class="lencana st-<%= String(d.status_distribusi).toLowerCase() %>"><%= d.status_distribusi %></span></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+      <% } %>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="h-koleksi">
+    <div class="panel-kepala"><span id="h-koleksi">Koleksi</span></div>
+    <% ['Master', 'Transaksi'].forEach(function (grup) { %>
+      <div class="subjudul"><%= grup === 'Master' ? 'Data master' : 'Transaksi' %></div>
+      <ul class="daftar-koleksi">
+        <% ringkas.filter(function (r) { return r.cfg.grup === grup; }).forEach(function (r) { %>
+          <li><a href="/<%= r.kol %>"><i class="bi <%= r.cfg.ikon %>"></i><%= r.cfg.judul %><b><%= r.jumlah %></b></a></li>
+        <% }); %>
+      </ul>
+    <% }); %>
+  </section>
+</div>
+<%- include('partials/bawah') %>

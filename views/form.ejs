@@ -1,0 +1,100 @@
+<%- include('partials/atas') %>
+<% var kembali = mode === 'ubah' ? '/' + kol + '/' + encodeURIComponent(isi._id) : '/' + kol; %>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><a href="/<%= kol %>"><%= cfg.judul %></a><i class="bi bi-chevron-right"></i><span><%= mode === 'ubah' ? 'Ubah' : 'Tambah' %></span></div>
+<header class="kepala">
+  <div>
+    <h1><%= judul %></h1>
+    <p>Kolom bertanda <span class="text-danger">*</span> wajib diisi.</p>
+  </div>
+  <a href="<%= kembali %>" class="btn btn-lembut"><i class="bi bi-arrow-left me-1"></i>Kembali</a>
+</header>
+
+<% if (err.length) { %>
+  <div class="salah" role="alert">
+    <div><strong>Data belum dapat disimpan.</strong></div>
+    <ul><% err.forEach(function (e) { %><li><%= e %></li><% }); %></ul>
+  </div>
+<% } %>
+
+<form method="post" action="<%= mode === 'ubah' ? '/' + kol + '/' + encodeURIComponent(isi._id) + '/ubah' : '/' + kol %>" class="panel">
+  <div class="panel-isi">
+    <div class="row g-4">
+      <div class="col-md-6">
+        <label class="form-label" for="f__id"><%= cfg.idLabel %> <span class="text-danger">*</span></label>
+        <input type="text" class="form-control" id="f__id" name="_id" value="<%= isi._id %>"
+          <%= mode === 'ubah' ? 'readonly' : '' %> <% if (cfg.idPattern) { %>pattern="<%= cfg.idPattern %>" title="<%= cfg.idPolaPesan %>"<% } %>>
+        <div class="form-text"><%= mode === 'ubah' ? 'Kode tidak dapat diubah.' : (cfg.prefix ? 'Terisi otomatis, boleh diganti.' : cfg.idPolaPesan) %></div>
+      </div>
+
+      <% cfg.fields.forEach(function (f) { var nilai = tampil.nilaiInput(f, isi[f.name]); %>
+        <% if (f.type === 'bool') { %>
+          <div class="col-md-6 d-flex align-items-end">
+            <div class="form-check form-switch mb-2">
+              <input class="form-check-input" type="checkbox" role="switch" id="f_<%= f.name %>" name="<%= f.name %>" <%= isi[f.name] ? 'checked' : '' %>>
+              <label class="form-check-label ms-1" for="f_<%= f.name %>"><%= f.label %></label>
+            </div>
+          </div>
+
+        <% } else if (f.type === 'multiref') { var terpilih = (isi[f.name] || []).map(String); %>
+          <fieldset class="col-12">
+            <legend class="form-label fs-6"><%= f.label %></legend>
+            <% if (!(opsi[f.ref] || []).length) { %><div class="text-muted small">Belum ada data <%= KOLEKSI[f.ref].judul %>.</div><% } %>
+            <div class="pilihan">
+              <% (opsi[f.ref] || []).forEach(function (o) { %>
+                <span>
+                  <input type="checkbox" id="f_<%= f.name %>_<%= o.value %>" name="<%= f.name %>" value="<%= o.value %>" <%= terpilih.includes(String(o.value)) ? 'checked' : '' %>>
+                  <label for="f_<%= f.name %>_<%= o.value %>"><%= o.label.replace(/^\S+ - /, '') %></label>
+                </span>
+              <% }); %>
+            </div>
+            <div class="form-text">Klik untuk memilih, boleh lebih dari satu.</div>
+          </fieldset>
+
+        <% } else if (f.type === 'rows') { var baris = isi[f.name] || []; %>
+          <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="form-label mb-0"><%= f.label %><% if (f.minRows) { %> <span class="text-danger">*</span><% } %></span>
+              <button type="button" class="btn btn-lembut btn-sm tambah-baris" data-nama="<%= f.name %>"><i class="bi bi-plus-lg me-1"></i>Tambah <%= f.satuan || 'baris' %></button>
+            </div>
+            <div class="table-responsive border rounded-3">
+              <table class="table align-middle mb-0 tabel-baris" data-nama="<%= f.name %>">
+                <thead><tr>
+                  <% f.sub.forEach(function (s) { %><th><%= s.label %><%= s.required ? ' *' : '' %></th><% }); %><th style="width:3rem"></th>
+                </tr></thead>
+                <tbody>
+                  <% baris.forEach(function (r, i) { %>
+                    <tr>
+                      <% f.sub.forEach(function (s) { %>
+                        <td><%- include('partials/input', { f: s, nama: f.name + '[' + i + '][' + s.name + ']', nilai: tampil.nilaiInput(s, r[s.name]), opsi: opsi, id: 'f_' + f.name + '_' + i + '_' + s.name }) %></td>
+                      <% }); %>
+                      <td><button type="button" class="btn-ikon bahaya hapus-baris" title="Hapus baris" aria-label="Hapus baris"><i class="bi bi-x-lg"></i></button></td>
+                    </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+            <template id="tpl_<%= f.name %>">
+              <tr>
+                <% f.sub.forEach(function (s) { %>
+                  <td><%- include('partials/input', { f: s, nama: f.name + '[__i__][' + s.name + ']', nilai: '', opsi: opsi, id: 'f_' + f.name + '___i___' + s.name }) %></td>
+                <% }); %>
+                <td><button type="button" class="btn-ikon bahaya hapus-baris" title="Hapus baris" aria-label="Hapus baris"><i class="bi bi-x-lg"></i></button></td>
+              </tr>
+            </template>
+          </div>
+
+        <% } else { %>
+          <div class="<%= f.type === 'textarea' ? 'col-12' : 'col-md-6' %>">
+            <label class="form-label" for="f_<%= f.name %>"><%= f.label %><% if (f.required) { %> <span class="text-danger">*</span><% } %></label>
+            <%- include('partials/input', { f: f, nama: f.name, nilai: nilai, opsi: opsi, id: 'f_' + f.name }) %>
+          </div>
+        <% } %>
+      <% }); %>
+    </div>
+  </div>
+  <div class="panel-kaki d-flex justify-content-end gap-2">
+    <a href="<%= kembali %>" class="btn btn-lembut">Batal</a>
+    <button class="btn btn-primary">Simpan</button>
+  </div>
+</form>
+<%- include('partials/bawah') %>

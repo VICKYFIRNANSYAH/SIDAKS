@@ -1,0 +1,33 @@
+    </div>
+  </main>
+</div>
+
+<div class="toast-wadah" aria-live="polite">
+  <% if (pesan) { var bahaya = jenisPesan === 'danger'; %>
+    <div class="toast-notif <%= bahaya ? 'bahaya' : '' %>" role="<%= bahaya ? 'alert' : 'status' %>" data-lama="<%= bahaya ? 9000 : 5000 %>">
+      <i class="bi <%= bahaya ? 'bi-exclamation-circle' : 'bi-check-circle' %>"></i>
+      <div><%= pesan %></div>
+      <button type="button" class="tutup" aria-label="Tutup"><i class="bi bi-x-lg"></i></button>
+    </div>
+  <% } %>
+</div>
+
+<div class="modal fade" id="modalHapus" tabindex="-1" aria-labelledby="judulHapus" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:420px">
+    <div class="modal-content">
+      <div class="modal-body p-4">
+        <h2 class="h5 mb-2" id="judulHapus">Hapus <span id="namaHapus"></span>?</h2>
+        <p class="text-muted mb-4">Data akan dihapus permanen dari database dan tidak bisa dikembalikan.</p>
+        <div class="d-flex gap-2 justify-content-end">
+          <button type="button" class="btn btn-lembut" data-bs-dismiss="modal">Batal</button>
+          <button type="button" class="btn btn-danger" id="yakinHapus">Hapus</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<%- include('partials/atas') %>
+<%
+  var angka = function (v) { return v == null ? '-' : Number(v).toLocaleString('id-ID', { maximumFractionDigits: 2 }); };
+  function sel(k, v) {
+    if (v === undefined || v === null || v === '') return '-';
+    if (k.tipe === 'angka') return angka(v);
+    if (k.tipe === 'rupiah') return tampil.rupiah(v);
+    if (k.tipe === 'persen') return angka(v) + ' %';
+    if (k.tipe === 'daftar') return [].concat(v).sort().join(', ');
+    return String(v);
+  }
+  var namaDapur = dapur ? (daftarDapur.find(function (d) { return d._id === dapur; }) || {}).nama_dapur : '';
+%>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><span>Laporan</span></div>
+<header class="kepala">
+  <div>
+    <h1>Aggregates</h1>
+    <p>Laporan yang dihitung langsung oleh MongoDB lewat aggregation pipeline. Setiap laporan menampilkan hasil dan pipeline yang dijalankan.</p>
+  </div>
+  <form class="d-flex gap-2 align-items-end" method="get" action="/aggregates" id="formFilter">
+    <div>
+      <label class="form-label" for="filterDapur">Dapur</label>
+      <select class="form-select" id="filterDapur" name="dapur">
+        <option value="">Semua dapur</option>
+        <% daftarDapur.forEach(function (d) { %><option value="<%= d._id %>" <%= d._id === dapur ? 'selected' : '' %>><%= d._id %> - <%= d.nama_dapur %></option><% }); %>
+      </select>
+    </div>
+    <noscript><button class="btn btn-lembut">Terapkan</button></noscript>
+  </form>
+</header>
+
+<% if (dapur) { %>
+  <p class="filter-aktif">Menampilkan data <b><%= namaDapur %></b> saja. Filter ditambahkan sebagai tahap <code>$match</code> di pipeline. <a href="/aggregates">Tampilkan semua dapur</a></p>
+<% } %>
+
+<nav class="daftar-laporan" aria-label="Daftar laporan">
+  <% hasil.forEach(function (q) { %><a href="#<%= q.id %>"><%= q.judul %></a><% }); %>
+</nav>
+
+<% hasil.forEach(function (q) { %>
+  <section class="panel laporan" id="<%= q.id %>" aria-labelledby="h-<%= q.id %>">
+    <div class="panel-kepala">
+      <h2 id="h-<%= q.id %>" class="h6 mb-0"><%= q.judul %></h2>
+      <span class="meta-laporan">koleksi <code><%= q.koleksi %></code> <span><%= q.baris.length %> baris, <%= q.ms.toLocaleString('id-ID', { maximumFractionDigits: 1 }) %> ms</span></span>
+    </div>
+    <div class="panel-isi pb-2">
+      <p class="tujuan"><%= q.tujuan %></p>
+    </div>
+    <% if (!q.baris.length) { %>
+      <div class="kosong py-4"><p class="mb-0">Tidak ada data untuk filter ini.</p></div>
+    <% } else { %>
+    <div class="table-responsive">
+      <table class="table tabel">
+        <thead><tr>
+          <% q.kolom.forEach(function (k) { %><th class="<%= ['angka', 'rupiah', 'persen'].includes(k.tipe) ? 'text-end' : '' %>"><%= k.label %></th><% }); %>
+        </tr></thead>
+        <tbody>
+          <% q.baris.forEach(function (b) { %>
+            <tr>
+              <% q.kolom.forEach(function (k) { var v = b[k.key]; %>
+                <% if (k.tipe === 'kode') { %>
+                  <td><% if (k.tautan) { %><a class="kode" href="/<%= k.tautan %>/<%= encodeURIComponent(v) %>"><%= v %></a><% } else { %><span class="kode"><%= v %></span><% } %></td>
+                <% } else if (['angka', 'rupiah', 'persen'].includes(k.tipe)) { %>
+                  <td class="text-end text-nowrap <%= k.tipe === 'persen' && Number(v) < 80 ? 'nilai-rendah' : '' %>"><%= sel(k, v) %></td>
+                <% } else { %>
+                  <td class="<%= k.key.indexOf('nama_') === 0 ? 'text-body' : '' %>"><%= sel(k, v) %></td>
+                <% } %>
+              <% }); %>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <% } %>
+    <details class="pipeline">
+      <summary>Lihat pipeline <span class="text-muted">(<%= q.pipeline(dapur).length %> tahap)</span></summary>
+      <div class="pipeline-isi">
+        <div class="d-flex flex-wrap gap-1 mb-2">
+          <% q.operator.forEach(function (o) { %><span class="tag"><%= o %></span><% }); %>
+        </div>
+        <button type="button" class="btn btn-lembut btn-sm salin" data-target="kode-<%= q.id %>"><i class="bi bi-clipboard me-1"></i>Salin</button>
+        <pre id="kode-<%= q.id %>"><code><%= q.kode %></code></pre>
+      </div>
+    </details>
+  </section>
+<% }); %>
+<%- include('partials/bawah') %>

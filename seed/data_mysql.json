@@ -1,0 +1,2235 @@
+{
+ "dapur": [
+  {
+   "id_dapur": "D01",
+   "nama_dapur": "SPPG Sukamaju 01",
+   "no_telepon": "021-5550101",
+   "alamat_dapur": "Jl. Merdeka No. 10, Kec. Sukamaju",
+   "kapasitas_produksi": 3000
+  },
+  {
+   "id_dapur": "D02",
+   "nama_dapur": "SPPG Sukamaju 02",
+   "no_telepon": "021-5550102",
+   "alamat_dapur": "Jl. Pahlawan No. 25, Kec. Sukamaju",
+   "kapasitas_produksi": 2500
+  },
+  {
+   "id_dapur": "D03",
+   "nama_dapur": "SPPG Sukamaju 03",
+   "no_telepon": "021-5550103",
+   "alamat_dapur": "Jl. Kenanga No. 7, Kec. Sukamaju",
+   "kapasitas_produksi": 2000
+  }
+ ],
+ "petugas": [
+  {
+   "no_hp": "0812-0000-0101",
+   "jabatan": "Kepala SPPG",
+   "id_dapur": "D01",
+   "id_petugas": "PT01",
+   "nama_petugas": "Rahmat Hidayat",
+   "tanggal_bergabung": "2025-01-06"
+  },
+  {
+   "no_hp": "0812-0000-0102",
+   "jabatan": "Ahli Gizi",
+   "id_dapur": "D01",
+   "id_petugas": "PT02",
+   "nama_petugas": "Siti Nurhaliza",
+   "tanggal_bergabung": "2025-01-06"
+  },
+  {
+   "no_hp": "0812-0000-0103",
+   "jabatan": "Akuntan",
+   "id_dapur": "D01",
+   "id_petugas": "PT03",
+   "nama_petugas": "Dewi Lestari",
+   "tanggal_bergabung": "2025-01-06"
+  },
+  {
+   "no_hp": "0812-0000-0104",
+   "jabatan": "Juru Masak",
+   "id_dapur": "D01",
+   "id_petugas": "PT04",
+   "nama_petugas": "Agus Santoso",
+   "tanggal_bergabung": "2025-02-03"
+  },
+  {
+   "no_hp": "0812-0000-0105",
+   "jabatan": "Pengemudi",
+   "id_dapur": "D01",
+   "id_petugas": "PT05",
+   "nama_petugas": "Budi Prasetyo",
+   "tanggal_bergabung": "2025-02-03"
+  },
+  {
+   "no_hp": "0812-0000-0106",
+   "jabatan": "Pengemudi",
+   "id_dapur": "D01",
+   "id_petugas": "PT06",
+   "nama_petugas": "Joko Susilo",
+   "tanggal_bergabung": "2025-03-10"
+  },
+  {
+   "no_hp": "0812-0000-0201",
+   "jabatan": "Kepala SPPG",
+   "id_dapur": "D02",
+   "id_petugas": "PT07",
+   "nama_petugas": "Hendra Wijaya",
+   "tanggal_bergabung": "2025-02-10"
+  },
+  {
+   "no_hp": "0812-0000-0202",
+   "jabatan": "Ahli Gizi",
+   "id_dapur": "D02",
+   "id_petugas": "PT08",
+   "nama_petugas": "Ratna Sari",
+   "tanggal_bergabung": "2025-02-10"
+  },
+  {
+   "no_hp": "0812-0000-0203",
+   "jabatan": "Akuntan",
+   "id_dapur": "D02",
+   "id_petugas": "PT09",
+   "nama_petugas": "Fitri Handayani",
+   "tanggal_bergabung": "2025-02-10"
+  },
+  {
+   "no_hp": "0812-0000-0204",
+   "jabatan": "Juru Masak",
+   "id_dapur": "D02",
+   "id_petugas": "PT10",
+   "nama_petugas": "Wahyu Nugroho",
+   "tanggal_bergabung": "2025-03-03"
+  },
+  {
+   "no_hp": "0812-0000-0205",
+   "jabatan": "Pengemudi",
+   "id_dapur": "D02",
+   "id_petugas": "PT11",
+   "nama_petugas": "Eko Saputra",
+   "tanggal_bergabung": "2025-03-03"
+  },
+  {
+   "no_hp": "0812-0000-0206",
+   "jabatan": "Relawan",
+   "id_dapur": "D02",
+   "id_petugas": "PT12",
+   "nama_petugas": "Yuni Astuti",
+   "tanggal_bergabung": "2025-04-14"
+  },
+  {
+   "no_hp": "0812-0000-0301",
+   "jabatan": "Kepala SPPG",
+   "id_dapur": "D03",
+   "id_petugas": "PT13",
+   "nama_petugas": "Bambang Kurniawan",
+   "tanggal_bergabung": "2025-03-17"
+  },
+  {
+   "no_hp": "0812-0000-0302",
+   "jabatan": "Ahli Gizi",
+   "id_dapur": "D03",
+   "id_petugas": "PT14",
+   "nama_petugas": "Maya Puspita",
+   "tanggal_bergabung": "2025-03-17"
+  },
+  {
+   "no_hp": "0812-0000-0303",
+   "jabatan": "Akuntan",
+   "id_dapur": "D03",
+   "id_petugas": "PT15",
+   "nama_petugas": "Indah Permata",
+   "tanggal_bergabung": "2025-03-17"
+  },
+  {
+   "no_hp": "0812-0000-0304",
+   "jabatan": "Juru Masak",
+   "id_dapur": "D03",
+   "id_petugas": "PT16",
+   "nama_petugas": "Slamet Riyadi",
+   "tanggal_bergabung": "2025-04-07"
+  },
+  {
+   "no_hp": "0812-0000-0305",
+   "jabatan": "Pengemudi",
+   "id_dapur": "D03",
+   "id_petugas": "PT17",
+   "nama_petugas": "Dedi Firmansyah",
+   "tanggal_bergabung": "2025-04-07"
+  },
+  {
+   "no_hp": "0812-0000-0306",
+   "jabatan": "Relawan",
+   "id_dapur": "D03",
+   "id_petugas": "PT18",
+   "nama_petugas": "Lina Marlina",
+   "tanggal_bergabung": "2025-05-05"
+  }
+ ],
+ "kendaraan": [
+  {
+   "jenis": "Mobil Box",
+   "id_dapur": "D01",
+   "plat_nomor": "Z 1001 SM",
+   "id_kendaraan": "K01",
+   "kapasitas_porsi": 600
+  },
+  {
+   "jenis": "Pick Up",
+   "id_dapur": "D01",
+   "plat_nomor": "Z 1002 SM",
+   "id_kendaraan": "K02",
+   "kapasitas_porsi": 400
+  },
+  {
+   "jenis": "Mobil Box",
+   "id_dapur": "D02",
+   "plat_nomor": "Z 2001 SM",
+   "id_kendaraan": "K03",
+   "kapasitas_porsi": 600
+  },
+  {
+   "jenis": "Mobil Box",
+   "id_dapur": "D03",
+   "plat_nomor": "Z 3001 SM",
+   "id_kendaraan": "K04",
+   "kapasitas_porsi": 500
+  }
+ ],
+ "sekolah": [
+  {
+   "npsn": "69900001",
+   "jenjang": "SD",
+   "id_dapur": "D01",
+   "nama_pic": "Sri Wahyuni",
+   "no_telepon": "021-5551001",
+   "nama_sekolah": "SDN Sukamaju 01",
+   "alamat_sekolah": "Jl. Melati No. 1, Kec. Sukamaju"
+  },
+  {
+   "npsn": "69900002",
+   "jenjang": "SD",
+   "id_dapur": "D01",
+   "nama_pic": "Heru Purnomo",
+   "no_telepon": "021-5551002",
+   "nama_sekolah": "SDN Sukamaju 02",
+   "alamat_sekolah": "Jl. Mawar No. 12, Kec. Sukamaju"
+  },
+  {
+   "npsn": "69900003",
+   "jenjang": "SMP",
+   "id_dapur": "D02",
+   "nama_pic": "Endang Susanti",
+   "no_telepon": "021-5551003",
+   "nama_sekolah": "SMPN 1 Sukamaju",
+   "alamat_sekolah": "Jl. Pendidikan No. 3, Kec. Sukamaju"
+  },
+  {
+   "npsn": "69900004",
+   "jenjang": "SD",
+   "id_dapur": "D02",
+   "nama_pic": "Yusuf Maulana",
+   "no_telepon": "021-5551004",
+   "nama_sekolah": "SDN Sukamaju 03",
+   "alamat_sekolah": "Jl. Anggrek No. 8, Kec. Sukamaju"
+  },
+  {
+   "npsn": "69900005",
+   "jenjang": "SD",
+   "id_dapur": "D03",
+   "nama_pic": "Nur Aini",
+   "no_telepon": "021-5551005",
+   "nama_sekolah": "SD Islam Al-Hikmah",
+   "alamat_sekolah": "Jl. Masjid No. 5, Kec. Sukamaju"
+  },
+  {
+   "npsn": "69900006",
+   "jenjang": "SMP",
+   "id_dapur": "D03",
+   "nama_pic": "Darmawan",
+   "no_telepon": "021-5551006",
+   "nama_sekolah": "SMPN 2 Sukamaju",
+   "alamat_sekolah": "Jl. Cempaka No. 20, Kec. Sukamaju"
+  }
+ ],
+ "siswa": [
+  {
+   "nisn": "0151000001",
+   "npsn": "69900001",
+   "kelas": "4A",
+   "nama_siswa": "Aditya Pratama",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000002",
+   "npsn": "69900001",
+   "kelas": "4B",
+   "nama_siswa": "Bunga Citra",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000003",
+   "npsn": "69900001",
+   "kelas": "5A",
+   "nama_siswa": "Candra Wijaya",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000004",
+   "npsn": "69900001",
+   "kelas": "5B",
+   "nama_siswa": "Dinda Ayu",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000005",
+   "npsn": "69900002",
+   "kelas": "4A",
+   "nama_siswa": "Eka Saputra",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000006",
+   "npsn": "69900002",
+   "kelas": "4B",
+   "nama_siswa": "Fajar Ramadhan",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000007",
+   "npsn": "69900002",
+   "kelas": "5A",
+   "nama_siswa": "Gita Permata",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000008",
+   "npsn": "69900002",
+   "kelas": "5B",
+   "nama_siswa": "Hana Safitri",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000009",
+   "npsn": "69900003",
+   "kelas": "7A",
+   "nama_siswa": "Ilham Akbar",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000010",
+   "npsn": "69900003",
+   "kelas": "7B",
+   "nama_siswa": "Jihan Aulia",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000011",
+   "npsn": "69900003",
+   "kelas": "8A",
+   "nama_siswa": "Kevin Ananda",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000012",
+   "npsn": "69900003",
+   "kelas": "8B",
+   "nama_siswa": "Laras Wulandari",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000013",
+   "npsn": "69900004",
+   "kelas": "4A",
+   "nama_siswa": "Muhammad Rizki",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000014",
+   "npsn": "69900004",
+   "kelas": "4B",
+   "nama_siswa": "Nadia Putri",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000015",
+   "npsn": "69900004",
+   "kelas": "5A",
+   "nama_siswa": "Oktavian Putra",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000016",
+   "npsn": "69900004",
+   "kelas": "5B",
+   "nama_siswa": "Putri Rahayu",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000017",
+   "npsn": "69900005",
+   "kelas": "4A",
+   "nama_siswa": "Rafi Hidayat",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000018",
+   "npsn": "69900005",
+   "kelas": "4B",
+   "nama_siswa": "Salsabila Zahra",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000019",
+   "npsn": "69900005",
+   "kelas": "5A",
+   "nama_siswa": "Taufik Hakim",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000020",
+   "npsn": "69900005",
+   "kelas": "5B",
+   "nama_siswa": "Umi Kalsum",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000021",
+   "npsn": "69900006",
+   "kelas": "7A",
+   "nama_siswa": "Vino Saputra",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000022",
+   "npsn": "69900006",
+   "kelas": "7B",
+   "nama_siswa": "Wulan Sari",
+   "jenis_kelamin": "P"
+  },
+  {
+   "nisn": "0151000023",
+   "npsn": "69900006",
+   "kelas": "8A",
+   "nama_siswa": "Yoga Pratama",
+   "jenis_kelamin": "L"
+  },
+  {
+   "nisn": "0151000024",
+   "npsn": "69900006",
+   "kelas": "8B",
+   "nama_siswa": "Zahra Amalia",
+   "jenis_kelamin": "P"
+  }
+ ],
+ "alergen": [
+  {
+   "kategori": "Protein Hewani",
+   "id_alergen": "A01",
+   "gejala_umum": "Gatal, ruam kulit, sakit perut",
+   "nama_alergen": "Telur"
+  },
+  {
+   "kategori": "Protein Hewani",
+   "id_alergen": "A02",
+   "gejala_umum": "Kembung, diare, ruam kulit",
+   "nama_alergen": "Susu Sapi"
+  },
+  {
+   "kategori": "Kacang-kacangan",
+   "id_alergen": "A03",
+   "gejala_umum": "Bengkak bibir, sesak napas",
+   "nama_alergen": "Kacang Tanah"
+  },
+  {
+   "kategori": "Makanan Laut",
+   "id_alergen": "A04",
+   "gejala_umum": "Gatal, mual, muntah",
+   "nama_alergen": "Ikan dan Seafood"
+  },
+  {
+   "kategori": "Serealia",
+   "id_alergen": "A05",
+   "gejala_umum": "Sakit perut, kembung",
+   "nama_alergen": "Gluten (Gandum)"
+  },
+  {
+   "kategori": "Kacang-kacangan",
+   "id_alergen": "A06",
+   "gejala_umum": null,
+   "nama_alergen": "Kedelai"
+  }
+ ],
+ "alergi_siswa": [
+  {
+   "nisn": "0151000003",
+   "tingkat": "ringan",
+   "id_alergen": "A01",
+   "catatan_medis": null,
+   "tanggal_dicatat": "2026-07-14"
+  },
+  {
+   "nisn": "0151000006",
+   "tingkat": "berat",
+   "id_alergen": "A02",
+   "catatan_medis": "Intoleransi laktosa, susu diganti air mineral",
+   "tanggal_dicatat": "2026-07-14"
+  },
+  {
+   "nisn": "0151000009",
+   "tingkat": "berat",
+   "id_alergen": "A04",
+   "catatan_medis": "Riwayat sesak napas setelah makan udang",
+   "tanggal_dicatat": "2026-07-15"
+  },
+  {
+   "nisn": "0151000020",
+   "tingkat": "berat",
+   "id_alergen": "A03",
+   "catatan_medis": "Membawa obat antihistamin",
+   "tanggal_dicatat": "2026-07-16"
+  },
+  {
+   "nisn": "0151000020",
+   "tingkat": "ringan",
+   "id_alergen": "A06",
+   "catatan_medis": null,
+   "tanggal_dicatat": "2026-07-16"
+  },
+  {
+   "nisn": "0151000022",
+   "tingkat": "ringan",
+   "id_alergen": "A05",
+   "catatan_medis": null,
+   "tanggal_dicatat": "2026-07-16"
+  }
+ ],
+ "bahan": [
+  {
+   "satuan": "kg",
+   "id_bahan": "B01",
+   "nama_bahan": "Beras",
+   "kategori_bahan": "Pokok"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B02",
+   "nama_bahan": "Daging Ayam",
+   "kategori_bahan": "Protein Hewani"
+  },
+  {
+   "satuan": "butir",
+   "id_bahan": "B03",
+   "nama_bahan": "Telur Ayam",
+   "kategori_bahan": "Protein Hewani"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B04",
+   "nama_bahan": "Ikan Tongkol",
+   "kategori_bahan": "Protein Hewani"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B05",
+   "nama_bahan": "Tahu",
+   "kategori_bahan": "Protein Nabati"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B06",
+   "nama_bahan": "Tempe",
+   "kategori_bahan": "Protein Nabati"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B07",
+   "nama_bahan": "Bayam",
+   "kategori_bahan": "Sayuran"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B08",
+   "nama_bahan": "Wortel",
+   "kategori_bahan": "Sayuran"
+  },
+  {
+   "satuan": "kotak",
+   "id_bahan": "B09",
+   "nama_bahan": "Susu UHT 125 ml",
+   "kategori_bahan": "Minuman"
+  },
+  {
+   "satuan": "liter",
+   "id_bahan": "B10",
+   "nama_bahan": "Minyak Goreng",
+   "kategori_bahan": "Bumbu dan Minyak"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B11",
+   "nama_bahan": "Tepung Terigu",
+   "kategori_bahan": "Pokok"
+  },
+  {
+   "satuan": "kg",
+   "id_bahan": "B12",
+   "nama_bahan": "Kacang Tanah",
+   "kategori_bahan": "Protein Nabati"
+  },
+  {
+   "satuan": "buah",
+   "id_bahan": "B13",
+   "nama_bahan": "Pisang",
+   "kategori_bahan": "Buah"
+  }
+ ],
+ "bahan_alergen": [
+  {
+   "kadar": "Utama",
+   "id_bahan": "B03",
+   "id_alergen": "A01",
+   "keterangan": null
+  },
+  {
+   "kadar": "Utama",
+   "id_bahan": "B04",
+   "id_alergen": "A04",
+   "keterangan": null
+  },
+  {
+   "kadar": "Utama",
+   "id_bahan": "B05",
+   "id_alergen": "A06",
+   "keterangan": "Tahu berbahan dasar kedelai"
+  },
+  {
+   "kadar": "Utama",
+   "id_bahan": "B06",
+   "id_alergen": "A06",
+   "keterangan": "Tempe berbahan dasar kedelai"
+  },
+  {
+   "kadar": "Utama",
+   "id_bahan": "B09",
+   "id_alergen": "A02",
+   "keterangan": null
+  },
+  {
+   "kadar": "Jejak",
+   "id_bahan": "B10",
+   "id_alergen": "A03",
+   "keterangan": "Minyak dipakai juga untuk menggoreng kacang"
+  },
+  {
+   "kadar": "Utama",
+   "id_bahan": "B11",
+   "id_alergen": "A05",
+   "keterangan": null
+  },
+  {
+   "kadar": "Utama",
+   "id_bahan": "B12",
+   "id_alergen": "A03",
+   "keterangan": null
+  }
+ ],
+ "supplier": [
+  {
+   "id_supplier": "SP01",
+   "nama_supplier": "UD Tani Makmur",
+   "alamat_supplier": "Jl. Pasar Induk No. 4, Kec. Sukamaju",
+   "kontak_supplier": "0813-0000-1001"
+  },
+  {
+   "id_supplier": "SP02",
+   "nama_supplier": "CV Unggas Sejahtera",
+   "alamat_supplier": "Jl. Peternakan No. 9, Kec. Sukamaju",
+   "kontak_supplier": "0813-0000-1002"
+  },
+  {
+   "id_supplier": "SP03",
+   "nama_supplier": "Toko Sumber Pangan",
+   "alamat_supplier": "Jl. Raya Sukamaju No. 88",
+   "kontak_supplier": "0813-0000-1003"
+  },
+  {
+   "id_supplier": "SP04",
+   "nama_supplier": "KUD Susu Murni",
+   "alamat_supplier": "Jl. Koperasi No. 2, Kec. Sukamaju",
+   "kontak_supplier": "0813-0000-1004"
+  },
+  {
+   "id_supplier": "SP05",
+   "nama_supplier": "UD Bahari Laut",
+   "alamat_supplier": "Jl. Pelabuhan No. 15, Kec. Sukamaju",
+   "kontak_supplier": "0813-0000-1005"
+  }
+ ],
+ "bahan_supplier": [
+  {
+   "id_bahan": "B01",
+   "id_supplier": "SP01",
+   "harga_satuan": 13500.0
+  },
+  {
+   "id_bahan": "B01",
+   "id_supplier": "SP03",
+   "harga_satuan": 14000.0
+  },
+  {
+   "id_bahan": "B02",
+   "id_supplier": "SP02",
+   "harga_satuan": 38000.0
+  },
+  {
+   "id_bahan": "B03",
+   "id_supplier": "SP02",
+   "harga_satuan": 2000.0
+  },
+  {
+   "id_bahan": "B04",
+   "id_supplier": "SP05",
+   "harga_satuan": 32000.0
+  },
+  {
+   "id_bahan": "B05",
+   "id_supplier": "SP03",
+   "harga_satuan": 14000.0
+  },
+  {
+   "id_bahan": "B06",
+   "id_supplier": "SP03",
+   "harga_satuan": 16000.0
+  },
+  {
+   "id_bahan": "B07",
+   "id_supplier": "SP01",
+   "harga_satuan": 12000.0
+  },
+  {
+   "id_bahan": "B08",
+   "id_supplier": "SP01",
+   "harga_satuan": 14000.0
+  },
+  {
+   "id_bahan": "B09",
+   "id_supplier": "SP04",
+   "harga_satuan": 3500.0
+  },
+  {
+   "id_bahan": "B10",
+   "id_supplier": "SP03",
+   "harga_satuan": 18000.0
+  },
+  {
+   "id_bahan": "B11",
+   "id_supplier": "SP03",
+   "harga_satuan": 12000.0
+  },
+  {
+   "id_bahan": "B12",
+   "id_supplier": "SP03",
+   "harga_satuan": 30000.0
+  },
+  {
+   "id_bahan": "B13",
+   "id_supplier": "SP01",
+   "harga_satuan": 1500.0
+  }
+ ],
+ "menu": [
+  {
+   "id_menu": "M01",
+   "lemak_g": 22.0,
+   "nama_menu": "Nasi Ayam Goreng, Tumis Bayam, Susu",
+   "protein_g": 30.0,
+   "status_aktif": true,
+   "total_kalori": 680,
+   "karbohidrat_g": 88.0,
+   "kategori_menu": "Makanan Utama"
+  },
+  {
+   "id_menu": "M02",
+   "lemak_g": 18.0,
+   "nama_menu": "Nasi Ikan Tongkol Balado, Tempe, Wortel",
+   "protein_g": 30.0,
+   "status_aktif": true,
+   "total_kalori": 620,
+   "karbohidrat_g": 80.0,
+   "kategori_menu": "Makanan Utama"
+  },
+  {
+   "id_menu": "M03",
+   "lemak_g": 19.0,
+   "nama_menu": "Nasi Telur Dadar, Tahu, Sayur Wortel",
+   "protein_g": 22.0,
+   "status_aktif": true,
+   "total_kalori": 600,
+   "karbohidrat_g": 82.0,
+   "kategori_menu": "Makanan Utama"
+  },
+  {
+   "id_menu": "M04",
+   "lemak_g": 20.0,
+   "nama_menu": "Nasi Ayam Kecap, Tempe Goreng, Pisang",
+   "protein_g": 31.0,
+   "status_aktif": true,
+   "total_kalori": 690,
+   "karbohidrat_g": 92.0,
+   "kategori_menu": "Makanan Utama"
+  },
+  {
+   "id_menu": "M05",
+   "lemak_g": 18.0,
+   "nama_menu": "Nasi Pecel Sayur, Tempe, Sambal Kacang",
+   "protein_g": 21.0,
+   "status_aktif": true,
+   "total_kalori": 610,
+   "karbohidrat_g": 88.0,
+   "kategori_menu": "Makanan Utama"
+  },
+  {
+   "id_menu": "M06",
+   "lemak_g": 12.0,
+   "nama_menu": "Roti Pisang Telur dan Susu",
+   "protein_g": 13.0,
+   "status_aktif": true,
+   "total_kalori": 420,
+   "karbohidrat_g": 64.0,
+   "kategori_menu": "Makanan Selingan"
+  },
+  {
+   "id_menu": "M07",
+   "lemak_g": 17.0,
+   "nama_menu": "Nasi Goreng Telur",
+   "protein_g": 16.0,
+   "status_aktif": false,
+   "total_kalori": 560,
+   "karbohidrat_g": 84.0,
+   "kategori_menu": "Makanan Utama"
+  }
+ ],
+ "menu_bahan": [
+  {
+   "id_menu": "M01",
+   "id_bahan": "B01",
+   "jumlah_per_porsi": 0.1
+  },
+  {
+   "id_menu": "M01",
+   "id_bahan": "B02",
+   "jumlah_per_porsi": 0.08
+  },
+  {
+   "id_menu": "M01",
+   "id_bahan": "B07",
+   "jumlah_per_porsi": 0.04
+  },
+  {
+   "id_menu": "M01",
+   "id_bahan": "B09",
+   "jumlah_per_porsi": 1.0
+  },
+  {
+   "id_menu": "M01",
+   "id_bahan": "B10",
+   "jumlah_per_porsi": 0.01
+  },
+  {
+   "id_menu": "M02",
+   "id_bahan": "B01",
+   "jumlah_per_porsi": 0.1
+  },
+  {
+   "id_menu": "M02",
+   "id_bahan": "B04",
+   "jumlah_per_porsi": 0.07
+  },
+  {
+   "id_menu": "M02",
+   "id_bahan": "B06",
+   "jumlah_per_porsi": 0.04
+  },
+  {
+   "id_menu": "M02",
+   "id_bahan": "B08",
+   "jumlah_per_porsi": 0.03
+  },
+  {
+   "id_menu": "M02",
+   "id_bahan": "B10",
+   "jumlah_per_porsi": 0.01
+  },
+  {
+   "id_menu": "M03",
+   "id_bahan": "B01",
+   "jumlah_per_porsi": 0.1
+  },
+  {
+   "id_menu": "M03",
+   "id_bahan": "B03",
+   "jumlah_per_porsi": 1.0
+  },
+  {
+   "id_menu": "M03",
+   "id_bahan": "B05",
+   "jumlah_per_porsi": 0.05
+  },
+  {
+   "id_menu": "M03",
+   "id_bahan": "B08",
+   "jumlah_per_porsi": 0.03
+  },
+  {
+   "id_menu": "M03",
+   "id_bahan": "B10",
+   "jumlah_per_porsi": 0.01
+  },
+  {
+   "id_menu": "M04",
+   "id_bahan": "B01",
+   "jumlah_per_porsi": 0.1
+  },
+  {
+   "id_menu": "M04",
+   "id_bahan": "B02",
+   "jumlah_per_porsi": 0.08
+  },
+  {
+   "id_menu": "M04",
+   "id_bahan": "B06",
+   "jumlah_per_porsi": 0.04
+  },
+  {
+   "id_menu": "M04",
+   "id_bahan": "B10",
+   "jumlah_per_porsi": 0.005
+  },
+  {
+   "id_menu": "M04",
+   "id_bahan": "B13",
+   "jumlah_per_porsi": 1.0
+  },
+  {
+   "id_menu": "M05",
+   "id_bahan": "B01",
+   "jumlah_per_porsi": 0.1
+  },
+  {
+   "id_menu": "M05",
+   "id_bahan": "B06",
+   "jumlah_per_porsi": 0.04
+  },
+  {
+   "id_menu": "M05",
+   "id_bahan": "B07",
+   "jumlah_per_porsi": 0.04
+  },
+  {
+   "id_menu": "M05",
+   "id_bahan": "B08",
+   "jumlah_per_porsi": 0.03
+  },
+  {
+   "id_menu": "M05",
+   "id_bahan": "B12",
+   "jumlah_per_porsi": 0.02
+  },
+  {
+   "id_menu": "M06",
+   "id_bahan": "B03",
+   "jumlah_per_porsi": 0.5
+  },
+  {
+   "id_menu": "M06",
+   "id_bahan": "B09",
+   "jumlah_per_porsi": 1.0
+  },
+  {
+   "id_menu": "M06",
+   "id_bahan": "B10",
+   "jumlah_per_porsi": 0.005
+  },
+  {
+   "id_menu": "M06",
+   "id_bahan": "B11",
+   "jumlah_per_porsi": 0.05
+  },
+  {
+   "id_menu": "M06",
+   "id_bahan": "B13",
+   "jumlah_per_porsi": 1.0
+  },
+  {
+   "id_menu": "M07",
+   "id_bahan": "B01",
+   "jumlah_per_porsi": 0.12
+  },
+  {
+   "id_menu": "M07",
+   "id_bahan": "B03",
+   "jumlah_per_porsi": 1.0
+  },
+  {
+   "id_menu": "M07",
+   "id_bahan": "B10",
+   "jumlah_per_porsi": 0.01
+  }
+ ],
+ "pembelian": [
+  {
+   "id_dapur": "D01",
+   "id_petugas": "PT03",
+   "id_supplier": "SP01",
+   "id_pembelian": "PB01",
+   "status_pembelian": "Diterima",
+   "tanggal_diterima": "2026-11-30",
+   "tanggal_pembelian": "2026-11-28"
+  },
+  {
+   "id_dapur": "D01",
+   "id_petugas": "PT03",
+   "id_supplier": "SP02",
+   "id_pembelian": "PB02",
+   "status_pembelian": "Diterima",
+   "tanggal_diterima": "2026-11-30",
+   "tanggal_pembelian": "2026-11-28"
+  },
+  {
+   "id_dapur": "D02",
+   "id_petugas": "PT09",
+   "id_supplier": "SP05",
+   "id_pembelian": "PB03",
+   "status_pembelian": "Diterima",
+   "tanggal_diterima": "2026-11-30",
+   "tanggal_pembelian": "2026-11-28"
+  },
+  {
+   "id_dapur": "D03",
+   "id_petugas": "PT15",
+   "id_supplier": "SP03",
+   "id_pembelian": "PB04",
+   "status_pembelian": "Diterima",
+   "tanggal_diterima": "2026-11-29",
+   "tanggal_pembelian": "2026-11-27"
+  },
+  {
+   "id_dapur": "D02",
+   "id_petugas": "PT09",
+   "id_supplier": "SP04",
+   "id_pembelian": "PB05",
+   "status_pembelian": "Dipesan",
+   "tanggal_diterima": null,
+   "tanggal_pembelian": "2026-12-02"
+  },
+  {
+   "id_dapur": "D03",
+   "id_petugas": "PT15",
+   "id_supplier": "SP01",
+   "id_pembelian": "PB06",
+   "status_pembelian": "Batal",
+   "tanggal_diterima": null,
+   "tanggal_pembelian": "2026-12-02"
+  },
+  {
+   "id_dapur": "D02",
+   "id_petugas": "PT09",
+   "id_supplier": "SP02",
+   "id_pembelian": "PB07",
+   "status_pembelian": "Diterima",
+   "tanggal_diterima": "2026-12-01",
+   "tanggal_pembelian": "2026-11-29"
+  }
+ ],
+ "detail_pembelian": [
+  {
+   "id_bahan": "B01",
+   "harga_satuan": 13500.0,
+   "id_pembelian": "PB01",
+   "jumlah_dibeli": 80.0
+  },
+  {
+   "id_bahan": "B07",
+   "harga_satuan": 12000.0,
+   "id_pembelian": "PB01",
+   "jumlah_dibeli": 30.0
+  },
+  {
+   "id_bahan": "B08",
+   "harga_satuan": 14000.0,
+   "id_pembelian": "PB01",
+   "jumlah_dibeli": 20.0
+  },
+  {
+   "id_bahan": "B02",
+   "harga_satuan": 38000.0,
+   "id_pembelian": "PB02",
+   "jumlah_dibeli": 40.0
+  },
+  {
+   "id_bahan": "B03",
+   "harga_satuan": 2000.0,
+   "id_pembelian": "PB02",
+   "jumlah_dibeli": 450.0
+  },
+  {
+   "id_bahan": "B04",
+   "harga_satuan": 32000.0,
+   "id_pembelian": "PB03",
+   "jumlah_dibeli": 30.0
+  },
+  {
+   "id_bahan": "B06",
+   "harga_satuan": 16000.0,
+   "id_pembelian": "PB04",
+   "jumlah_dibeli": 25.0
+  },
+  {
+   "id_bahan": "B10",
+   "harga_satuan": 18000.0,
+   "id_pembelian": "PB04",
+   "jumlah_dibeli": 10.0
+  },
+  {
+   "id_bahan": "B12",
+   "harga_satuan": 30000.0,
+   "id_pembelian": "PB04",
+   "jumlah_dibeli": 10.0
+  },
+  {
+   "id_bahan": "B09",
+   "harga_satuan": 3500.0,
+   "id_pembelian": "PB05",
+   "jumlah_dibeli": 400.0
+  },
+  {
+   "id_bahan": "B01",
+   "harga_satuan": 13500.0,
+   "id_pembelian": "PB06",
+   "jumlah_dibeli": 60.0
+  },
+  {
+   "id_bahan": "B02",
+   "harga_satuan": 38000.0,
+   "id_pembelian": "PB07",
+   "jumlah_dibeli": 30.0
+  }
+ ],
+ "produksi": [
+  {
+   "id_menu": "M01",
+   "id_dapur": "D01",
+   "id_petugas": "PT01",
+   "id_produksi": "PR01",
+   "jumlah_porsi": 400,
+   "status_produksi": "Selesai",
+   "tanggal_produksi": "2026-12-01"
+  },
+  {
+   "id_menu": "M02",
+   "id_dapur": "D02",
+   "id_petugas": "PT07",
+   "id_produksi": "PR02",
+   "jumlah_porsi": 350,
+   "status_produksi": "Selesai",
+   "tanggal_produksi": "2026-12-01"
+  },
+  {
+   "id_menu": "M05",
+   "id_dapur": "D03",
+   "id_petugas": "PT13",
+   "id_produksi": "PR03",
+   "jumlah_porsi": 300,
+   "status_produksi": "Selesai",
+   "tanggal_produksi": "2026-12-01"
+  },
+  {
+   "id_menu": "M03",
+   "id_dapur": "D01",
+   "id_petugas": "PT04",
+   "id_produksi": "PR04",
+   "jumlah_porsi": 400,
+   "status_produksi": "Selesai",
+   "tanggal_produksi": "2026-12-02"
+  },
+  {
+   "id_menu": "M04",
+   "id_dapur": "D02",
+   "id_petugas": "PT10",
+   "id_produksi": "PR05",
+   "jumlah_porsi": 350,
+   "status_produksi": "Proses",
+   "tanggal_produksi": "2026-12-02"
+  },
+  {
+   "id_menu": "M06",
+   "id_dapur": "D03",
+   "id_petugas": "PT16",
+   "id_produksi": "PR06",
+   "jumlah_porsi": 300,
+   "status_produksi": "Rencana",
+   "tanggal_produksi": "2026-12-03"
+  }
+ ],
+ "distribusi": [
+  {
+   "npsn": "69900001",
+   "jam_kirim": "10:00",
+   "jam_terima": "10:40",
+   "id_produksi": "PR01",
+   "id_kendaraan": "K01",
+   "id_pengemudi": "PT05",
+   "id_distribusi": "DS01",
+   "jumlah_dikirim": 200,
+   "jumlah_diterima": 200,
+   "status_distribusi": "Diterima",
+   "tanggal_distribusi": "2026-12-01"
+  },
+  {
+   "npsn": "69900002",
+   "jam_kirim": "10:05",
+   "jam_terima": "10:55",
+   "id_produksi": "PR01",
+   "id_kendaraan": "K02",
+   "id_pengemudi": "PT06",
+   "id_distribusi": "DS02",
+   "jumlah_dikirim": 200,
+   "jumlah_diterima": 195,
+   "status_distribusi": "Sebagian",
+   "tanggal_distribusi": "2026-12-01"
+  },
+  {
+   "npsn": "69900003",
+   "jam_kirim": "10:15",
+   "jam_terima": "11:00",
+   "id_produksi": "PR02",
+   "id_kendaraan": "K03",
+   "id_pengemudi": "PT11",
+   "id_distribusi": "DS03",
+   "jumlah_dikirim": 200,
+   "jumlah_diterima": 200,
+   "status_distribusi": "Diterima",
+   "tanggal_distribusi": "2026-12-01"
+  },
+  {
+   "npsn": "69900004",
+   "jam_kirim": "11:10",
+   "jam_terima": "11:35",
+   "id_produksi": "PR02",
+   "id_kendaraan": "K03",
+   "id_pengemudi": "PT11",
+   "id_distribusi": "DS04",
+   "jumlah_dikirim": 150,
+   "jumlah_diterima": 150,
+   "status_distribusi": "Diterima",
+   "tanggal_distribusi": "2026-12-01"
+  },
+  {
+   "npsn": "69900005",
+   "jam_kirim": "10:00",
+   "jam_terima": "10:30",
+   "id_produksi": "PR03",
+   "id_kendaraan": "K04",
+   "id_pengemudi": "PT17",
+   "id_distribusi": "DS05",
+   "jumlah_dikirim": 150,
+   "jumlah_diterima": 150,
+   "status_distribusi": "Diterima",
+   "tanggal_distribusi": "2026-12-01"
+  },
+  {
+   "npsn": "69900006",
+   "jam_kirim": "10:45",
+   "jam_terima": null,
+   "id_produksi": "PR03",
+   "id_kendaraan": "K04",
+   "id_pengemudi": "PT17",
+   "id_distribusi": "DS06",
+   "jumlah_dikirim": 150,
+   "jumlah_diterima": 0,
+   "status_distribusi": "Gagal",
+   "tanggal_distribusi": "2026-12-01"
+  },
+  {
+   "npsn": "69900001",
+   "jam_kirim": "10:00",
+   "jam_terima": null,
+   "id_produksi": "PR04",
+   "id_kendaraan": "K01",
+   "id_pengemudi": "PT05",
+   "id_distribusi": "DS07",
+   "jumlah_dikirim": 200,
+   "jumlah_diterima": null,
+   "status_distribusi": "Dikirim",
+   "tanggal_distribusi": "2026-12-02"
+  },
+  {
+   "npsn": "69900002",
+   "jam_kirim": null,
+   "jam_terima": null,
+   "id_produksi": "PR04",
+   "id_kendaraan": null,
+   "id_pengemudi": null,
+   "id_distribusi": "DS08",
+   "jumlah_dikirim": 200,
+   "jumlah_diterima": null,
+   "status_distribusi": "Disiapkan",
+   "tanggal_distribusi": "2026-12-02"
+  },
+  {
+   "npsn": "69900003",
+   "jam_kirim": null,
+   "jam_terima": null,
+   "id_produksi": "PR05",
+   "id_kendaraan": null,
+   "id_pengemudi": null,
+   "id_distribusi": "DS09",
+   "jumlah_dikirim": 200,
+   "jumlah_diterima": null,
+   "status_distribusi": "Disiapkan",
+   "tanggal_distribusi": "2026-12-02"
+  }
+ ],
+ "penerimaan_makanan": [
+  {
+   "nisn": "0151000001",
+   "keterangan": null,
+   "id_distribusi": "DS01",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000002",
+   "keterangan": null,
+   "id_distribusi": "DS01",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000003",
+   "keterangan": null,
+   "id_distribusi": "DS01",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000004",
+   "keterangan": "Sakit, ada surat izin",
+   "id_distribusi": "DS01",
+   "status_penerimaan": "Tidak Hadir"
+  },
+  {
+   "nisn": "0151000005",
+   "keterangan": null,
+   "id_distribusi": "DS02",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000006",
+   "keterangan": "Alergi susu, susu diganti air mineral",
+   "id_distribusi": "DS02",
+   "status_penerimaan": "Ditolak"
+  },
+  {
+   "nisn": "0151000007",
+   "keterangan": null,
+   "id_distribusi": "DS02",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000008",
+   "keterangan": null,
+   "id_distribusi": "DS02",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000009",
+   "keterangan": null,
+   "id_distribusi": "DS03",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000010",
+   "keterangan": null,
+   "id_distribusi": "DS03",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000011",
+   "keterangan": null,
+   "id_distribusi": "DS03",
+   "status_penerimaan": "Tidak Hadir"
+  },
+  {
+   "nisn": "0151000012",
+   "keterangan": null,
+   "id_distribusi": "DS03",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000013",
+   "keterangan": null,
+   "id_distribusi": "DS04",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000014",
+   "keterangan": null,
+   "id_distribusi": "DS04",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000015",
+   "keterangan": null,
+   "id_distribusi": "DS04",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000016",
+   "keterangan": null,
+   "id_distribusi": "DS04",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000017",
+   "keterangan": null,
+   "id_distribusi": "DS05",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000018",
+   "keterangan": null,
+   "id_distribusi": "DS05",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000019",
+   "keterangan": null,
+   "id_distribusi": "DS05",
+   "status_penerimaan": "Diterima"
+  },
+  {
+   "nisn": "0151000020",
+   "keterangan": null,
+   "id_distribusi": "DS05",
+   "status_penerimaan": "Diterima"
+  }
+ ],
+ "evaluasi_menu": [
+  {
+   "catatan": "Porsi pas, ayam renyah",
+   "tanggal": "2026-12-01",
+   "porsi_sisa": 10,
+   "id_evaluasi": "EV01",
+   "rating_rasa": 4,
+   "nama_penilai": "Sri Wahyuni",
+   "id_distribusi": "DS01"
+  },
+  {
+   "catatan": "Sayur bayam terlalu lembek",
+   "tanggal": "2026-12-01",
+   "porsi_sisa": 25,
+   "id_evaluasi": "EV02",
+   "rating_rasa": 3,
+   "nama_penilai": "Heru Purnomo",
+   "id_distribusi": "DS02"
+  },
+  {
+   "catatan": null,
+   "tanggal": "2026-12-01",
+   "porsi_sisa": 5,
+   "id_evaluasi": "EV03",
+   "rating_rasa": 5,
+   "nama_penilai": "Endang Susanti",
+   "id_distribusi": "DS03"
+  },
+  {
+   "catatan": "Balado agak pedas untuk siswa SD",
+   "tanggal": "2026-12-01",
+   "porsi_sisa": 12,
+   "id_evaluasi": "EV04",
+   "rating_rasa": 4,
+   "nama_penilai": "Yusuf Maulana",
+   "id_distribusi": "DS04"
+  },
+  {
+   "catatan": null,
+   "tanggal": "2026-12-01",
+   "porsi_sisa": null,
+   "id_evaluasi": "EV05",
+   "rating_rasa": 4,
+   "nama_penilai": "Nur Aini",
+   "id_distribusi": "DS05"
+  }
+ ],
+ "stok_bahan": [
+  {
+   "id_bahan": "B01",
+   "id_dapur": "D01",
+   "stok_minimum": 40.0,
+   "stok_tersedia": 70.0
+  },
+  {
+   "id_bahan": "B02",
+   "id_dapur": "D01",
+   "stok_minimum": 20.0,
+   "stok_tersedia": 48.0
+  },
+  {
+   "id_bahan": "B03",
+   "id_dapur": "D01",
+   "stok_minimum": 200.0,
+   "stok_tersedia": 450.0
+  },
+  {
+   "id_bahan": "B05",
+   "id_dapur": "D01",
+   "stok_minimum": 10.0,
+   "stok_tersedia": 35.0
+  },
+  {
+   "id_bahan": "B07",
+   "id_dapur": "D01",
+   "stok_minimum": 50.0,
+   "stok_tersedia": 44.0
+  },
+  {
+   "id_bahan": "B08",
+   "id_dapur": "D01",
+   "stok_minimum": 10.0,
+   "stok_tersedia": 38.0
+  },
+  {
+   "id_bahan": "B09",
+   "id_dapur": "D01",
+   "stok_minimum": 200.0,
+   "stok_tersedia": 400.0
+  },
+  {
+   "id_bahan": "B10",
+   "id_dapur": "D01",
+   "stok_minimum": 5.0,
+   "stok_tersedia": 27.0
+  },
+  {
+   "id_bahan": "B01",
+   "id_dapur": "D02",
+   "stok_minimum": 35.0,
+   "stok_tersedia": 65.0
+  },
+  {
+   "id_bahan": "B02",
+   "id_dapur": "D02",
+   "stok_minimum": 15.0,
+   "stok_tersedia": 42.0
+  },
+  {
+   "id_bahan": "B04",
+   "id_dapur": "D02",
+   "stok_minimum": 50.0,
+   "stok_tersedia": 40.5
+  },
+  {
+   "id_bahan": "B06",
+   "id_dapur": "D02",
+   "stok_minimum": 15.0,
+   "stok_tersedia": 37.0
+  },
+  {
+   "id_bahan": "B08",
+   "id_dapur": "D02",
+   "stok_minimum": 10.0,
+   "stok_tersedia": 29.5
+  },
+  {
+   "id_bahan": "B09",
+   "id_dapur": "D02",
+   "stok_minimum": 50.0,
+   "stok_tersedia": 150.0
+  },
+  {
+   "id_bahan": "B10",
+   "id_dapur": "D02",
+   "stok_minimum": 5.0,
+   "stok_tersedia": 24.75
+  },
+  {
+   "id_bahan": "B13",
+   "id_dapur": "D02",
+   "stok_minimum": 200.0,
+   "stok_tersedia": 350.0
+  },
+  {
+   "id_bahan": "B01",
+   "id_dapur": "D03",
+   "stok_minimum": 15.0,
+   "stok_tersedia": 40.0
+  },
+  {
+   "id_bahan": "B03",
+   "id_dapur": "D03",
+   "stok_minimum": 50.0,
+   "stok_tersedia": 150.0
+  },
+  {
+   "id_bahan": "B06",
+   "id_dapur": "D03",
+   "stok_minimum": 10.0,
+   "stok_tersedia": 43.0
+  },
+  {
+   "id_bahan": "B07",
+   "id_dapur": "D03",
+   "stok_minimum": 10.0,
+   "stok_tersedia": 28.0
+  },
+  {
+   "id_bahan": "B08",
+   "id_dapur": "D03",
+   "stok_minimum": 5.0,
+   "stok_tersedia": 26.0
+  },
+  {
+   "id_bahan": "B09",
+   "id_dapur": "D03",
+   "stok_minimum": 50.0,
+   "stok_tersedia": 150.0
+  },
+  {
+   "id_bahan": "B10",
+   "id_dapur": "D03",
+   "stok_minimum": 5.0,
+   "stok_tersedia": 30.0
+  },
+  {
+   "id_bahan": "B11",
+   "id_dapur": "D03",
+   "stok_minimum": 5.0,
+   "stok_tersedia": 20.0
+  },
+  {
+   "id_bahan": "B12",
+   "id_dapur": "D03",
+   "stok_minimum": 5.0,
+   "stok_tersedia": 29.0
+  },
+  {
+   "id_bahan": "B13",
+   "id_dapur": "D03",
+   "stok_minimum": 50.0,
+   "stok_tersedia": 150.0
+  }
+ ],
+ "mutasi_stok": [
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 70.0,
+   "ref_id": null,
+   "id_bahan": "B01",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS001"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 40.0,
+   "ref_id": null,
+   "id_bahan": "B02",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS002"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 400.0,
+   "ref_id": null,
+   "id_bahan": "B03",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS003"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 55.0,
+   "ref_id": null,
+   "id_bahan": "B05",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS004"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 30.0,
+   "ref_id": null,
+   "id_bahan": "B07",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS005"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 30.0,
+   "ref_id": null,
+   "id_bahan": "B08",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS006"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 800.0,
+   "ref_id": null,
+   "id_bahan": "B09",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS007"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 35.0,
+   "ref_id": null,
+   "id_bahan": "B10",
+   "id_dapur": "D01",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS008"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 135.0,
+   "ref_id": null,
+   "id_bahan": "B01",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS009"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 40.0,
+   "ref_id": null,
+   "id_bahan": "B02",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS010"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 35.0,
+   "ref_id": null,
+   "id_bahan": "B04",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS011"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 65.0,
+   "ref_id": null,
+   "id_bahan": "B06",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS012"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 40.0,
+   "ref_id": null,
+   "id_bahan": "B08",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS013"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 150.0,
+   "ref_id": null,
+   "id_bahan": "B09",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS014"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 30.0,
+   "ref_id": null,
+   "id_bahan": "B10",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS015"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 700.0,
+   "ref_id": null,
+   "id_bahan": "B13",
+   "id_dapur": "D02",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS016"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 70.0,
+   "ref_id": null,
+   "id_bahan": "B01",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS017"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 150.0,
+   "ref_id": null,
+   "id_bahan": "B03",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS018"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 30.0,
+   "ref_id": null,
+   "id_bahan": "B06",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS019"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 40.0,
+   "ref_id": null,
+   "id_bahan": "B07",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS020"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 35.0,
+   "ref_id": null,
+   "id_bahan": "B08",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS021"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 150.0,
+   "ref_id": null,
+   "id_bahan": "B09",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS022"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 20.0,
+   "ref_id": null,
+   "id_bahan": "B10",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS023"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 20.0,
+   "ref_id": null,
+   "id_bahan": "B11",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS024"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 25.0,
+   "ref_id": null,
+   "id_bahan": "B12",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS025"
+  },
+  {
+   "jenis": "koreksi",
+   "waktu": "2026-11-27T07:00",
+   "jumlah": 150.0,
+   "ref_id": null,
+   "id_bahan": "B13",
+   "id_dapur": "D03",
+   "ref_tipe": "KOREKSI",
+   "id_mutasi": "MS026"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-30T08:00",
+   "jumlah": 80.0,
+   "ref_id": "PB01",
+   "id_bahan": "B01",
+   "id_dapur": "D01",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS027"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-30T08:00",
+   "jumlah": 30.0,
+   "ref_id": "PB01",
+   "id_bahan": "B07",
+   "id_dapur": "D01",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS028"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-30T08:00",
+   "jumlah": 20.0,
+   "ref_id": "PB01",
+   "id_bahan": "B08",
+   "id_dapur": "D01",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS029"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-30T08:00",
+   "jumlah": 40.0,
+   "ref_id": "PB02",
+   "id_bahan": "B02",
+   "id_dapur": "D01",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS030"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-30T08:00",
+   "jumlah": 450.0,
+   "ref_id": "PB02",
+   "id_bahan": "B03",
+   "id_dapur": "D01",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS031"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-30T08:00",
+   "jumlah": 30.0,
+   "ref_id": "PB03",
+   "id_bahan": "B04",
+   "id_dapur": "D02",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS032"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-29T08:00",
+   "jumlah": 25.0,
+   "ref_id": "PB04",
+   "id_bahan": "B06",
+   "id_dapur": "D03",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS033"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-29T08:00",
+   "jumlah": 10.0,
+   "ref_id": "PB04",
+   "id_bahan": "B12",
+   "id_dapur": "D03",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS034"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-11-29T08:00",
+   "jumlah": 10.0,
+   "ref_id": "PB04",
+   "id_bahan": "B10",
+   "id_dapur": "D03",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS035"
+  },
+  {
+   "jenis": "masuk",
+   "waktu": "2026-12-01T08:00",
+   "jumlah": 30.0,
+   "ref_id": "PB07",
+   "id_bahan": "B02",
+   "id_dapur": "D02",
+   "ref_tipe": "PEMBELIAN",
+   "id_mutasi": "MS036"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 40.0,
+   "ref_id": "PR01",
+   "id_bahan": "B01",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS037"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 32.0,
+   "ref_id": "PR01",
+   "id_bahan": "B02",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS038"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 16.0,
+   "ref_id": "PR01",
+   "id_bahan": "B07",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS039"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 4.0,
+   "ref_id": "PR01",
+   "id_bahan": "B10",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS040"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 400.0,
+   "ref_id": "PR01",
+   "id_bahan": "B09",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS041"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 35.0,
+   "ref_id": "PR02",
+   "id_bahan": "B01",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS042"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 24.5,
+   "ref_id": "PR02",
+   "id_bahan": "B04",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS043"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 14.0,
+   "ref_id": "PR02",
+   "id_bahan": "B06",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS044"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 10.5,
+   "ref_id": "PR02",
+   "id_bahan": "B08",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS045"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 3.5,
+   "ref_id": "PR02",
+   "id_bahan": "B10",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS046"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 30.0,
+   "ref_id": "PR03",
+   "id_bahan": "B01",
+   "id_dapur": "D03",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS047"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 12.0,
+   "ref_id": "PR03",
+   "id_bahan": "B07",
+   "id_dapur": "D03",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS048"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 9.0,
+   "ref_id": "PR03",
+   "id_bahan": "B08",
+   "id_dapur": "D03",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS049"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 6.0,
+   "ref_id": "PR03",
+   "id_bahan": "B12",
+   "id_dapur": "D03",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS050"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-01T05:00",
+   "jumlah": 12.0,
+   "ref_id": "PR03",
+   "id_bahan": "B06",
+   "id_dapur": "D03",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS051"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 40.0,
+   "ref_id": "PR04",
+   "id_bahan": "B01",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS052"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 400.0,
+   "ref_id": "PR04",
+   "id_bahan": "B03",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS053"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 20.0,
+   "ref_id": "PR04",
+   "id_bahan": "B05",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS054"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 12.0,
+   "ref_id": "PR04",
+   "id_bahan": "B08",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS055"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 4.0,
+   "ref_id": "PR04",
+   "id_bahan": "B10",
+   "id_dapur": "D01",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS056"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 35.0,
+   "ref_id": "PR05",
+   "id_bahan": "B01",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS057"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 28.0,
+   "ref_id": "PR05",
+   "id_bahan": "B02",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS058"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 14.0,
+   "ref_id": "PR05",
+   "id_bahan": "B06",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS059"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 350.0,
+   "ref_id": "PR05",
+   "id_bahan": "B13",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS060"
+  },
+  {
+   "jenis": "keluar",
+   "waktu": "2026-12-02T05:00",
+   "jumlah": 1.75,
+   "ref_id": "PR05",
+   "id_bahan": "B10",
+   "id_dapur": "D02",
+   "ref_tipe": "PRODUKSI",
+   "id_mutasi": "MS061"
+  }
+ ]
+}

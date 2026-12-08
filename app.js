@@ -6,9 +6,10 @@ const KOLEKSI = require('./config/koleksi');
 const { hubungkan, ambilDb, NAMA_DB } = require('./lib/db');
 const { validasi, kodeBerikut, kosong } = require('./lib/form');
 const tampil = require('./lib/tampil');
+const { AGGREGATES, keMongosh } = require('./config/aggregates');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 const PER_HALAMAN = 10;
 
 app.set('view engine', 'ejs');
@@ -92,6 +93,49 @@ app.get('/', bungkus(async (req, res) => {
     diterima: dist ? dist.diterima : 0,
   };
   res.render('beranda', { judul: 'Beranda', ringkas, angka, status, terbaru });
+}));
+
+// ---------- Aggregates (laporan) ----------
+// Harus didaftarkan sebelum rute generik /:kol
+app.get('/aggregates', bungkus(async (req, res) => {
+  const db = ambilDb();
+  const daftarDapur = await db.collection('dapur').find({}, { projection: { nama_dapur: 1 } }).sort({ _id: 1 }).toArray();
+  // filter dapur hanya diterima bila kodenya memang ada
+  const dapur = daftarDapur.some((d) => d._id === req.query.dapur) ? req.query.dapur : '';
+  const hasil = [];
+  for (const q of AGGREGATES) {
+    const pipeline = q.pipeline(dapur);
+    const mulai = process.hrtime.bigint();
+    const baris = await db.collection(q.koleksi).aggregate(pipeline).toArray();
+    const ms = Number(process.hrtime.bigint() - mulai) / 1e6;
+    hasil.push({ ...q, baris, ms, kode: keMongosh(q.koleksi, pipeline) });
+  }
+  res.render('aggregates', { judul: 'Aggregates', hasil, daftarDapur, dapur });
+}));
+
+// ---------- Struktur database (dibaca langsung dari MongoDB) ----------
+app.get('/struktur', bungkus(async (req, res) => {
+  const db = ambilDb();
+  const info = await db.listCollections().toArray();
+  const koleksi = [];
+  for (const kol of Object.keys(KOLEKSI)) {
+    const c = info.find((x) => x.name === kol);
+    if (!c) continue;
+    const skema = (c.options.validator || {}).$jsonSchema || {};
+    const props = skema.properties || {};
+    koleksi.push({
+      nama: kol,
+      jumlah: await db.collection(kol).countDocuments(),
+      level: c.options.validationLevel,
+      action: c.options.validationAction,
+      validator: c.options.validator,
+      wajib: skema.required || [],
+      tersemat: Object.keys(props).filter((k) => props[k].bsonType === 'array'),
+      index: await db.collection(kol).indexes(),
+      contoh: await db.collection(kol).findOne({}, { sort: { _id: 1 } }),
+    });
+  }
+  res.render('struktur', { judul: 'Struktur Database', koleksi });
 }));
 
 // ---------- READ: daftar + cari + halaman ----------

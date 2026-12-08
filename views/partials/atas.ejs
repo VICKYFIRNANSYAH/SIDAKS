@@ -10,9 +10,19 @@
       var m = window.matchMedia('(prefers-color-scheme: dark)');
       var set = function () { document.documentElement.setAttribute('data-bs-theme', m.matches ? 'dark' : 'light'); };
       set(); m.addEventListener('change', set);
+      try {
+        var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+        var isReload = (nav && nav.type === 'reload') || (performance.navigation && performance.navigation.type === 1);
+        if (!isReload && !localStorage.getItem('sidaks_intro_selesai')) {
+          document.documentElement.classList.add('intro-aktif');
+        }
+        if (localStorage.getItem('sidaks_sidebar_tutup') === '1') {
+          document.documentElement.classList.add('sidebar-tutup');
+        }
+      } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d6b47'/%3E%3Ctext x='16' y='21' font-family='Arial' font-weight='700' font-size='13' fill='%23fff' text-anchor='middle'%3ESK%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="/static/img/sidaks-icon-mark.png">
   <link rel="stylesheet" href="/vendor/font/plus-jakarta-sans/index.css">
   <link rel="stylesheet" href="/vendor/font/jetbrains-mono/index.css">
   <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
@@ -20,29 +30,51 @@
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
 <body>
+<div class="intro-layar" id="introLayar" aria-hidden="true">
+  <div class="intro-kartu">
+    <div class="intro-bingkai">
+      <img src="/static/img/sidaks-logo-wordmark.png" alt="Logo SIDAKS" class="intro-logo">
+    </div>
+    <p class="intro-sub">Sistem Informasi Distribusi Katering Sekolah</p>
+    <div class="intro-garis"><span></span></div>
+    <button type="button" class="intro-lewati" id="introLewati">Lewati</button>
+  </div>
+</div>
 <a class="lewati btn btn-primary" href="#konten">Lewati ke konten</a>
 <div class="kerangka">
-  <aside class="sidebar" aria-label="Navigasi utama">
-    <a href="/" class="brand">
-      <span class="brand-logo" aria-hidden="true">SK</span>
-      <span><b>SIDAKS</b><small>Distribusi Katering Sekolah</small></span>
-    </a>
-    <nav>
-      <ul class="menu">
-        <li><a href="/" class="<%= aktif === '' ? 'aktif' : '' %>" <%- aktif === '' ? 'aria-current="page"' : '' %>><i class="bi bi-house"></i>Beranda</a></li>
-      </ul>
-      <% ['Master', 'Transaksi'].forEach(function (grup) { %>
-        <div class="nav-grup"><%= grup === 'Master' ? 'Data master' : 'Transaksi' %></div>
+  <aside class="sidebar" id="sidebarUtama" aria-label="Navigasi utama">
+    <div class="sidebar-isi">
+      <div class="sidebar-kepala">
+        <a href="/" class="brand">
+          <img src="/static/img/sidaks-icon-mark.png" alt="Logo SIDAKS" class="brand-logo" width="32" height="32">
+          <span class="brand-teks"><b>SIDAKS</b><small>Distribusi Katering Sekolah</small></span>
+        </a>
+        <button type="button" class="btn-ikon tombol-tutup-sidebar" id="tutupSidebar" aria-label="Tutup sidebar" title="Tutup sidebar">
+          <i class="bi bi-layout-sidebar-inset"></i>
+        </button>
+      </div>
+      <nav>
         <ul class="menu">
-          <% Object.entries(KOLEKSI).filter(function (e) { return e[1].grup === grup; }).forEach(function (e) { %>
-            <li><a href="/<%= e[0] %>" class="<%= aktif === e[0] ? 'aktif' : '' %>" <%- aktif === e[0] ? 'aria-current="page"' : '' %>><i class="bi <%= e[1].ikon %>"></i><%= e[1].judul %></a></li>
-          <% }); %>
+          <li><a href="/" class="<%= aktif === '' ? 'aktif' : '' %>" <%- aktif === '' ? 'aria-current="page"' : '' %>><i class="bi bi-house"></i>Beranda</a></li>
         </ul>
-      <% }); %>
-    </nav>
-    <div class="side-bawah">Database: <code><%= NAMA_DB %></code></div>
+        <% ['Master', 'Transaksi'].forEach(function (grup) { %>
+          <div class="nav-grup"><%= grup === 'Master' ? 'Data master' : 'Transaksi' %></div>
+          <ul class="menu">
+            <% Object.entries(KOLEKSI).filter(function (e) { return e[1].grup === grup; }).forEach(function (e) { %>
+              <li><a href="/<%= e[0] %>" class="<%= aktif === e[0] ? 'aktif' : '' %>" <%- aktif === e[0] ? 'aria-current="page"' : '' %>><i class="bi <%= e[1].ikon %>"></i><%= e[1].judul %></a></li>
+            <% }); %>
+          </ul>
+        <% }); %>
+        <div class="nav-grup">Laporan</div>
+        <ul class="menu">
+          <li><a href="/aggregates" class="<%= aktif === 'aggregates' ? 'aktif' : '' %>" <%- aktif === 'aggregates' ? 'aria-current="page"' : '' %>><i class="bi bi-bar-chart-line"></i>Aggregates</a></li>
+          <li><a href="/struktur" class="<%= aktif === 'struktur' ? 'aktif' : '' %>" <%- aktif === 'struktur' ? 'aria-current="page"' : '' %>><i class="bi bi-diagram-3"></i>Struktur Database</a></li>
+        </ul>
+      </nav>
+      <div class="side-bawah">Database: <code><%= NAMA_DB %></code></div>
+    </div>
   </aside>
   <div class="tirai"></div>
   <main class="isi" id="konten">
     <div class="wadah">
-      <button type="button" class="btn btn-lembut btn-sm tombol-menu"><i class="bi bi-list"></i>Menu</button>
+      <button type="button" class="btn btn-lembut btn-sm tombol-menu" id="bukaSidebar" aria-controls="sidebarUtama" aria-label="Buka sidebar"><i class="bi bi-layout-sidebar"></i>Menu</button>

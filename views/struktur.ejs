@@ -1,0 +1,51 @@
+<%- include('partials/atas') %>
+<%
+  var tampilJson = function (o) {
+    return JSON.stringify(o, function (k, v) { return v; }, 2).replace(/"([A-Za-z_$][\w$]*)":/g, '$1:');
+  };
+%>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><span>Struktur Database</span></div>
+<header class="kepala">
+  <div>
+    <h1>Struktur Database</h1>
+    <p>Informasi ini dibaca langsung dari MongoDB (<code>listCollections</code>, <code>indexes</code>, dan <code>countDocuments</code>) pada database <code><%= NAMA_DB %></code>.</p>
+  </div>
+</header>
+
+<section class="panel">
+  <div class="panel-kepala"><h2 class="h6 mb-0">Ringkasan koleksi</h2><span class="meta-laporan"><%= koleksi.length %> koleksi, <%= koleksi.reduce(function (s, k) { return s + k.jumlah; }, 0) %> dokumen</span></div>
+  <div class="table-responsive">
+    <table class="table tabel">
+      <thead><tr><th>Koleksi</th><th class="text-end">Dokumen</th><th>Field wajib (validator)</th><th>Array tersemat</th><th>Index</th></tr></thead>
+      <tbody>
+        <% koleksi.forEach(function (k) { %>
+          <tr>
+            <td><a class="kode" href="#k-<%= k.nama %>"><%= k.nama %></a></td>
+            <td class="text-end"><%= k.jumlah %></td>
+            <td><%= k.wajib.join(', ') %></td>
+            <td><%= k.tersemat.length ? k.tersemat.join(', ') : '-' %></td>
+            <td><%= k.index.map(function (i) { return i.name + (i.unique ? ' (unik)' : ''); }).join(', ') %></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<% koleksi.forEach(function (k) { %>
+  <section class="panel laporan" id="k-<%= k.nama %>">
+    <div class="panel-kepala">
+      <h2 class="h6 mb-0">db.<%= k.nama %></h2>
+      <span class="meta-laporan"><%= k.jumlah %> dokumen, validationLevel <code><%= k.level %></code>, validationAction <code><%= k.action %></code></span>
+    </div>
+    <details class="pipeline">
+      <summary>Validator <code>$jsonSchema</code></summary>
+      <div class="pipeline-isi"><pre><code><%= tampilJson(k.validator) %></code></pre></div>
+    </details>
+    <details class="pipeline">
+      <summary>Contoh dokumen</summary>
+      <div class="pipeline-isi"><pre><code><%= tampilJson(k.contoh) %></code></pre></div>
+    </details>
+  </section>
+<% }); %>
+<%- include('partials/bawah') %>

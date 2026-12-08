@@ -6,6 +6,8 @@
   <input type="number" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" step="<%= f.int ? 1 : 'any' %>" <% if (f.min !== undefined) { %>min="<%= f.min %>"<% } %> <% if (f.max !== undefined) { %>max="<%= f.max %>"<% } %> <%= wajib %>>
 <% } else if (f.type === 'date') { %>
   <input type="date" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" <%= wajib %>>
+<% } else if (f.type === 'datetime') { %>
+  <input type="datetime-local" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" <%= wajib %>>
 <% } else if (f.type === 'select') { %>
   <select class="form-select" id="<%= id %>" name="<%= nama %>" <%= wajib %>>
     <option value="">-- pilih --</option>

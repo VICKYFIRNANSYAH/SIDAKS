@@ -1,3 +1,11 @@
+<p align="center">
+  <img
+    src="./docs/logo/sidaks-logo-wordmark.png"
+    alt="Logo SIDAKS"
+    width="300"
+  />
+</p>
+
 # SIDAKS: Sistem Informasi Distribusi Katering Sekolah
 ### **Aplikasi Web CRUD dan Aggregates MongoDB untuk Produksi dan Distribusi Katering Sekolah**
 
@@ -58,7 +66,7 @@ Setiap koleksi memiliki daftar dengan pencarian (kode dan kolom penting), halama
 </p>
 
 ### 3. Formulir dengan Data Tersemat (Embedded)
-Formulir dibentuk otomatis dari konfigurasi koleksi. Data tersemat seperti resep menu, rincian pembelian, dan kendaraan dapur dapat ditambah atau dihapus per baris langsung di formulir.
+Formulir dibentuk otomatis dari konfigurasi koleksi. Data tersemat seperti resep menu, rincian pembelian, penerimaan siswa, evaluasi, dan mutasi stok dapat ditambah atau dihapus per baris langsung di formulir.
 
 <p align="center">
   <img
@@ -105,42 +113,64 @@ Tema mengikuti pengaturan terang/gelap sistem operasi secara otomatis.
 
 ## Fitur Unggulan
 
-### 1. CRUD Lengkap untuk 10 Koleksi
-- **Data master**: dapur, sekolah, siswa, alergen, bahan, supplier, menu.
-- **Transaksi**: pembelian bahan, produksi, distribusi.
+### 1. CRUD Lengkap untuk 13 Koleksi
+- **Data master**: dapur, petugas, kendaraan, sekolah, siswa, alergen, bahan, supplier, menu.
+- **Transaksi**: pembelian bahan, produksi, distribusi (beserta penerimaan siswa dan evaluasi), stok bahan (beserta mutasi).
 - Setiap koleksi memiliki daftar, pencarian, halaman, detail, tambah, ubah, dan hapus.
-- **Kode otomatis** berurutan per koleksi (`DP04`, `MN0007`, `PB0005`, `PR0006`, `DS0009`).
+- **Kode otomatis** berurutan per koleksi (`D04`, `PT19`, `M08`, `PB08`, `PR07`, `DS10`, `SB27`).
+- Data contoh sama dengan database MySQL (`seed/data_mysql.json` adalah ekspor tabel MySQL).
 
 ### 2. Pemodelan Dokumen (Embedded dan Referenced)
 | Koleksi | Keterangan | Data tersemat | Rujukan ke |
 |---|---|---|---|
-| `dapur` | Dapur produksi katering | `kendaraan[]` (plat, jenis, kapasitas) | - |
-| `sekolah` | Sekolah pelanggan (NPSN 8 digit) | - | `dapur` |
-| `siswa` | Siswa penerima (NISN 10 digit) | `alergi[]` | `sekolah`, `alergen` |
+| `dapur` | Dapur SPPG | - | - |
+| `petugas` | Pegawai dan relawan dapur | - | `dapur` |
+| `kendaraan` | Armada pengantar (plat unik) | - | `dapur` |
+| `sekolah` | Sekolah penerima (NPSN 8 digit) | - | `dapur` |
+| `siswa` | Siswa penerima (NISN 10 digit) | `alergi[]` (alergen, tingkat, catatan) | `sekolah`, `alergen` |
 | `alergen` | Jenis alergen | - | - |
-| `bahan` | Bahan baku | `alergen[]` | `alergen` |
-| `supplier` | Pemasok bahan | - | - |
+| `bahan` | Bahan makanan | `alergen[]` (alergen, kadar) | `alergen` |
+| `supplier` | Pemasok bahan | `katalog[]` (bahan, harga) | `bahan` |
 | `menu` | Menu beserta kandungan gizi | `resep[]` (bahan per porsi) | `bahan` |
-| `pembelian` | Pembelian bahan oleh dapur | `detail[]` (bahan, jumlah, harga) | `dapur`, `supplier`, `bahan` |
-| `produksi` | Produksi menu oleh dapur | - | `dapur`, `menu` |
-| `distribusi` | Pengiriman porsi ke sekolah | - | `produksi`, `sekolah` |
+| `pembelian` | Pembelian bahan oleh dapur | `detail[]` (bahan, jumlah, harga) | `dapur`, `supplier`, `petugas`, `bahan` |
+| `produksi` | Produksi menu oleh dapur | - | `dapur`, `menu`, `petugas` |
+| `distribusi` | Pengiriman porsi ke sekolah | `penerimaan[]`, `evaluasi[]` | `produksi`, `sekolah`, `kendaraan`, `petugas`, `siswa` |
+| `stok_bahan` | Stok bahan per dapur | `mutasi[]` (riwayat masuk/keluar) | `dapur`, `bahan` |
 
-### 3. Aturan Bisnis Distribusi
-- Jumlah porsi produksi tidak boleh melebihi **kapasitas harian dapur**.
-- Menu yang **nonaktif** tidak dapat diproduksi.
+### 3. Aturan Bisnis
+- Jumlah porsi produksi tidak boleh melebihi **kapasitas harian dapur**; menu **nonaktif** tidak dapat diproduksi.
 - Total porsi yang dikirim dari satu produksi tidak boleh melebihi **sisa porsi** produksi tersebut (dihitung dengan aggregate).
-- Sekolah tujuan harus **dilayani oleh dapur** yang memproduksi.
-- Jumlah diterima sekolah tidak boleh melebihi jumlah dikirim.
-- Tanggal distribusi tidak boleh mendahului tanggal produksi; tanggal diterima pembelian tidak boleh mendahului tanggal pembelian.
+- Sekolah tujuan, kendaraan, dan pengemudi harus **milik dapur yang memproduksi**; pengemudi harus berjabatan Pengemudi.
+- Siswa pada penerimaan harus **terdaftar di sekolah tujuan**.
+- Petugas pembuat pembelian dan penanggung jawab produksi harus dari dapur yang sama.
+- **Stok tersedia dihitung otomatis** dari riwayat mutasi dan tidak boleh negatif.
+- Jumlah diterima tidak boleh melebihi jumlah dikirim; jam terima tidak boleh mendahului jam kirim; tanggal distribusi tidak boleh mendahului tanggal produksi.
 
 ### 4. Validasi dan Integritas Data Berlapis
-- **Di aplikasi**: wajib isi, tipe angka/tanggal, batas nilai, pola (NPSN, NISN, nomor telepon), pilihan tetap, dan keberadaan setiap referensi.
-- **Nama unik tanpa membedakan huruf besar/kecil** (contoh: alergen "Susu" dan "susu" dianggap sama).
+- **Di aplikasi**: wajib isi, tipe angka/tanggal/waktu, batas nilai, pola (NPSN, NISN, telepon, jam), pilihan tetap, dan keberadaan setiap referensi.
+- **Nama unik tanpa membedakan huruf besar/kecil** (alergen, bahan, plat nomor).
 - **Proteksi hapus**: dokumen yang masih dirujuk koleksi lain ditolak penghapusannya.
-- **Di database**: setiap koleksi dibuat dengan validator `$jsonSchema` (`validationLevel: strict`), index pada field rujukan dan tanggal, serta index unik dengan *collation* pada `alergen.nama_alergen`.
+- **Di database**: validator `$jsonSchema` (`validationLevel: strict`) termasuk isi array tersemat, index pada field rujukan, serta index unik untuk `alergen.nama_alergen`, `kendaraan.plat_nomor`, dan pasangan `stok_bahan(id_dapur, id_bahan)`.
+- `node seed/uji_validator.js` menguji validator langsung di MongoDB (semua dokumen salah harus ditolak).
+- Halaman **Struktur Database** (`/struktur`) menampilkan koleksi, validator, index, dan contoh dokumen yang dibaca langsung dari MongoDB.
 
 ### 5. Aggregates
-Pipeline aggregate dipakai pada beranda (`$group`, `$sum`, `$ifNull`, `$sort`, `$limit`, `$lookup`, `$set`, `$project`) dan pada validasi sisa porsi produksi. Halaman khusus Aggregates sedang dikembangkan.
+Halaman **Laporan > Aggregates** (`/aggregates`) menjalankan 10 pipeline dan menampilkan hasil beserta pipeline yang dijalankan (gaya `mongosh`, bisa disalin). Semua laporan dapat disaring per dapur; filter ditambahkan sebagai tahap `$match`.
+
+| Laporan | Koleksi sumber | Operator utama |
+|---|---|---|
+| Rekap penerimaan porsi per sekolah | `distribusi` | `$lookup`, `$unwind`, `$group`, `$cond`, `$set`, `$round` |
+| Kinerja produksi dan distribusi per dapur | `produksi` | `$lookup`, `$group`, `$subtract`, `$divide` |
+| Menu yang paling banyak diproduksi | `produksi` | `$group`, `$lookup`, `$multiply`, `$sort` |
+| Kebutuhan bahan dari seluruh produksi | `produksi` | `$lookup`, `$unwind` array `resep`, `$multiply`, `$addToSet` |
+| Total belanja bahan per supplier | `pembelian` | `$match` + `$ne`, `$unwind` array `detail`, `$size` |
+| Siswa dengan alergi per sekolah | `siswa` | `$unwind` array `alergi`, `$group` kunci gabungan, `$cond` |
+| Bahan di bawah stok minimum | `stok_bahan` | `$match` + `$expr`, `$lookup`, `$subtract` |
+| Rata-rata rating dan sisa makanan per menu | `distribusi` | `$unwind` array `evaluasi`, `$avg`, `$ifNull` |
+| Peringatan alergi pada pengiriman | `distribusi` | `$lookup` dengan `let` + `pipeline`, `$in`, `$filter` |
+| Kinerja pengemudi | `distribusi` | `$split`, `$toInt`, `$avg`, `$lookup` |
+
+Hasil laporan sudah dicocokkan dengan query MySQL pada data yang sama (`../mysql/03_query.sql`).
 
 ### 6. Antarmuka
 - Notifikasi berhasil/gagal yang hilang otomatis, dialog konfirmasi sebelum menghapus.
@@ -156,19 +186,24 @@ Pipeline aggregate dipakai pada beranda (`$group`, `$sum`, `$ifNull`, `$sort`, `
 aplikasi-katering/
 ├── app.js                  # Server Express: rute beranda dan CRUD generik per koleksi
 ├── config/
-│   └── koleksi.js          # Definisi koleksi: field, tipe, rujukan, aturan bisnis
+│   ├── koleksi.js          # Definisi 13 koleksi: field, tipe, rujukan, aturan bisnis
+│   └── aggregates.js       # 10 aggregation pipeline untuk laporan
 ├── lib/
 │   ├── db.js               # Koneksi MongoDB (MONGO_URI, DB_NAME)
 │   ├── form.js             # Parsing dan validasi formulir, kode otomatis, cek referensi
 │   └── tampil.js           # Format tampilan (tanggal, rupiah, label rujukan)
 ├── seed/
-│   └── seed.js             # Membuat database, validator $jsonSchema, index, dan data contoh
+│   ├── seed.js             # Membuat database, validator $jsonSchema, index, dan data contoh
+│   ├── data_mysql.json     # Data contoh hasil ekspor MySQL
+│   └── uji_validator.js    # Uji validator langsung di MongoDB
 ├── views/
 │   ├── partials/           # Kerangka halaman, input per tipe field
 │   ├── beranda.ejs         # Ringkasan operasional (aggregate)
 │   ├── daftar.ejs          # Daftar + pencarian + halaman
 │   ├── form.ejs            # Tambah / ubah
 │   ├── detail.ejs          # Detail dokumen
+│   ├── aggregates.ejs      # Laporan aggregate
+│   ├── struktur.ejs        # Struktur database (koleksi, validator, index)
 │   └── error.ejs           # Halaman 404 / 500
 ├── public/
 │   ├── css/style.css       # Tema (terang dan gelap)

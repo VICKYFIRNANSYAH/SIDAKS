@@ -205,48 +205,6 @@ const AGGREGATES = [
   },
 
   {
-    id: 'alergi-sekolah',
-    judul: 'Siswa dengan alergi per sekolah',
-    tujuan: 'Jumlah siswa per jenis alergen di tiap sekolah, sebagai dasar menyiapkan porsi khusus saat distribusi.',
-    koleksi: 'siswa',
-    operator: ['$lookup', '$unwind (array tersemat alergi)', '$match', '$group (kunci gabungan)', '$cond', '$project', '$sort'],
-    pipeline: (dapur) => [
-      { $lookup: { from: 'sekolah', localField: 'npsn', foreignField: '_id', as: 'sekolah' } },
-      { $unwind: '$sekolah' },
-      ...pakaiJika(dapur, { $match: { 'sekolah.id_dapur': dapur } }),
-      { $unwind: '$alergi' },
-      {
-        $group: {
-          _id: { npsn: '$npsn', alergen: '$alergi.id_alergen' },
-          nama_sekolah: { $first: '$sekolah.nama_sekolah' },
-          jumlah_siswa: { $sum: 1 },
-          tingkat_berat: { $sum: { $cond: [{ $eq: ['$alergi.tingkat', 'berat'] }, 1, 0] } },
-        },
-      },
-      { $lookup: { from: 'alergen', localField: '_id.alergen', foreignField: '_id', as: 'alergen' } },
-      { $unwind: '$alergen' },
-      {
-        $project: {
-          _id: 0,
-          npsn: '$_id.npsn',
-          nama_sekolah: 1,
-          nama_alergen: '$alergen.nama_alergen',
-          jumlah_siswa: 1,
-          tingkat_berat: 1,
-        },
-      },
-      { $sort: { nama_sekolah: 1, jumlah_siswa: -1, nama_alergen: 1 } },
-    ],
-    kolom: [
-      { key: 'npsn', label: 'NPSN', tipe: 'kode', tautan: 'sekolah' },
-      { key: 'nama_sekolah', label: 'Sekolah' },
-      { key: 'nama_alergen', label: 'Alergen' },
-      { key: 'jumlah_siswa', label: 'Jumlah siswa', tipe: 'angka' },
-      { key: 'tingkat_berat', label: 'Tingkat berat', tipe: 'angka' },
-    ],
-  },
-
-  {
     id: 'stok-menipis',
     judul: 'Bahan di bawah stok minimum',
     tujuan: 'Daftar bahan yang stoknya sudah di bawah batas minimum di tiap dapur, beserta kekurangannya, sebagai dasar pemesanan ke supplier.',
@@ -327,73 +285,6 @@ const AGGREGATES = [
   },
 
   {
-    id: 'peringatan-alergi',
-    judul: 'Peringatan alergi pada pengiriman',
-    tujuan: 'Mencari siswa di sekolah tujuan yang alergi terhadap salah satu bahan menu yang dikirim. Memakai $lookup dengan pipeline untuk mencocokkan alergen bahan dengan alergi siswa.',
-    koleksi: 'distribusi',
-    operator: ['$lookup', '$unwind', '$lookup (let + pipeline)', '$expr', '$in', '$filter', '$group', '$addToSet', '$sort'],
-    pipeline: (dapur) => [
-      { $lookup: { from: 'produksi', localField: 'id_produksi', foreignField: '_id', as: 'produksi' } },
-      { $unwind: '$produksi' },
-      ...pakaiJika(dapur, { $match: { 'produksi.id_dapur': dapur } }),
-      { $lookup: { from: 'menu', localField: 'produksi.id_menu', foreignField: '_id', as: 'menu' } },
-      { $unwind: '$menu' },
-      { $unwind: '$menu.resep' },
-      { $lookup: { from: 'bahan', localField: 'menu.resep.id_bahan', foreignField: '_id', as: 'bahan' } },
-      { $unwind: '$bahan' },
-      { $unwind: '$bahan.alergen' },
-      {
-        $lookup: {
-          from: 'siswa',
-          let: { sekolah: '$npsn', alergen: '$bahan.alergen.id_alergen' },
-          pipeline: [
-            { $match: { $expr: { $and: [{ $eq: ['$npsn', '$$sekolah'] }, { $in: ['$$alergen', '$alergi.id_alergen'] }] } } },
-            {
-              $project: {
-                nama_siswa: 1,
-                tingkat: { $first: { $filter: { input: '$alergi', as: 'a', cond: { $eq: ['$$a.id_alergen', '$$alergen'] } } } },
-              },
-            },
-          ],
-          as: 'siswa',
-        },
-      },
-      { $unwind: '$siswa' },
-      {
-        $group: {
-          _id: { distribusi: '$_id', nisn: '$siswa._id' },
-          nama_siswa: { $first: '$siswa.nama_siswa' },
-          npsn: { $first: '$npsn' },
-          menu: { $first: '$menu.nama_menu' },
-          tingkat: { $first: '$siswa.tingkat.tingkat' },
-          bahan_berisiko: { $addToSet: '$bahan.nama_bahan' },
-        },
-      },
-      { $lookup: { from: 'sekolah', localField: 'npsn', foreignField: '_id', as: 'sekolah' } },
-      {
-        $project: {
-          _id: 0,
-          id_distribusi: '$_id.distribusi',
-          nama_sekolah: { $first: '$sekolah.nama_sekolah' },
-          nama_siswa: 1,
-          tingkat: 1,
-          menu: 1,
-          bahan_berisiko: 1,
-        },
-      },
-      { $sort: { id_distribusi: 1, nama_siswa: 1 } },
-    ],
-    kolom: [
-      { key: 'id_distribusi', label: 'Distribusi', tipe: 'kode', tautan: 'distribusi' },
-      { key: 'nama_sekolah', label: 'Sekolah' },
-      { key: 'nama_siswa', label: 'Siswa' },
-      { key: 'tingkat', label: 'Tingkat' },
-      { key: 'menu', label: 'Menu' },
-      { key: 'bahan_berisiko', label: 'Bahan berisiko', tipe: 'daftar' },
-    ],
-  },
-
-  {
     id: 'kinerja-pengemudi',
     judul: 'Kinerja pengemudi',
     tujuan: 'Jumlah pengiriman tiap pengemudi dan rata-rata lama perjalanan. Jam kirim dan jam terima (teks HH:MM) diubah menjadi menit dengan $split dan $toInt.',
@@ -441,6 +332,73 @@ const AGGREGATES = [
       { key: 'kendaraan', label: 'Kendaraan', tipe: 'daftar' },
     ],
   },
+  {
+    id: 'rekap-harian',
+    judul: 'Rekap distribusi per tanggal',
+    tujuan: 'Jumlah pengiriman dan porsi dikirim dan diterima tiap hari. Tanggal diubah menjadi teks tahun-bulan-hari dengan $dateToString, lalu dikelompokkan.',
+    koleksi: 'distribusi',
+    operator: ['$lookup', '$unwind', '$match', '$group', '$dateToString', '$sum', '$ifNull', '$project', '$sort'],
+    pipeline: (dapur) => [
+      { $lookup: { from: 'produksi', localField: 'id_produksi', foreignField: '_id', as: 'produksi' } },
+      { $unwind: '$produksi' },
+      ...pakaiJika(dapur, { $match: { 'produksi.id_dapur': dapur } }),
+      {
+        $group: {
+          _id: { $dateToString: { format: '%Y-%m-%d', date: '$tanggal_distribusi' } },
+          pengiriman: { $sum: 1 },
+          dikirim: { $sum: '$jumlah_dikirim' },
+          diterima: { $sum: { $ifNull: ['$jumlah_diterima', 0] } },
+        },
+      },
+      { $project: { tanggal: '$_id', pengiriman: 1, dikirim: 1, diterima: 1 } },
+      { $sort: { tanggal: 1 } },
+    ],
+    kolom: [
+      { key: 'tanggal', label: 'Tanggal' },
+      { key: 'pengiriman', label: 'Pengiriman', tipe: 'angka' },
+      { key: 'dikirim', label: 'Porsi dikirim', tipe: 'angka' },
+      { key: 'diterima', label: 'Porsi diterima', tipe: 'angka' },
+    ],
+  },
+
+  {
+    id: 'ringkasan-facet',
+    judul: 'Ringkasan distribusi berdasarkan status dan sekolah (satu query)',
+    tujuan: 'Dua pengelompokan sekaligus dari satu kali membaca koleksi memakai $facet: jumlah pengiriman per status, dan per sekolah tujuan. Hasil kedua cabang digabung menjadi satu tabel.',
+    koleksi: 'distribusi',
+    operator: ['$lookup', '$unwind', '$match', '$facet', '$group', '$concatArrays', '$map', '$replaceRoot', '$sort'],
+    pipeline: (dapur) => [
+      { $lookup: { from: 'produksi', localField: 'id_produksi', foreignField: '_id', as: 'produksi' } },
+      { $unwind: '$produksi' },
+      ...pakaiJika(dapur, { $match: { 'produksi.id_dapur': dapur } }),
+      {
+        $facet: {
+          per_status: [{ $group: { _id: '$status_distribusi', jumlah: { $sum: 1 }, porsi: { $sum: '$jumlah_dikirim' } } }],
+          per_sekolah: [{ $group: { _id: '$npsn', jumlah: { $sum: 1 }, porsi: { $sum: '$jumlah_dikirim' } } }],
+        },
+      },
+      {
+        $project: {
+          baris: {
+            $concatArrays: [
+              { $map: { input: '$per_status', as: 's', in: { kelompok: 'Status', nama: '$$s._id', jumlah: '$$s.jumlah', porsi: '$$s.porsi' } } },
+              { $map: { input: '$per_sekolah', as: 's', in: { kelompok: 'Sekolah', nama: '$$s._id', jumlah: '$$s.jumlah', porsi: '$$s.porsi' } } },
+            ],
+          },
+        },
+      },
+      { $unwind: '$baris' },
+      { $replaceRoot: { newRoot: '$baris' } },
+      { $sort: { kelompok: -1, jumlah: -1, nama: 1 } },
+    ],
+    kolom: [
+      { key: 'kelompok', label: 'Kelompok' },
+      { key: 'nama', label: 'Nama / kode' },
+      { key: 'jumlah', label: 'Pengiriman', tipe: 'angka' },
+      { key: 'porsi', label: 'Porsi dikirim', tipe: 'angka' },
+    ],
+  },
+
 ];
 
 // Menampilkan pipeline dalam gaya mongosh: kunci tanpa tanda kutip, baris dipecah hanya bila terlalu panjang

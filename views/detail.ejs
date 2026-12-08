@@ -7,24 +7,62 @@
   </div>
   <div class="d-flex flex-wrap gap-2">
     <a href="/<%= kol %>" class="btn btn-lembut"><i class="bi bi-arrow-left me-1"></i>Daftar</a>
-    <form method="post" action="/<%= kol %>/<%= encodeURIComponent(d._id) %>/hapus" class="d-inline form-hapus" data-nama="<%= cfg.judul %> <%= d._id %>">
+    <% if (bisa(kol, 'tulis')) { %><form method="post" action="/<%= kol %>/<%= encodeURIComponent(d._id) %>/hapus" class="d-inline form-hapus" data-nama="<%= cfg.judul %> <%= d._id %>">
       <button class="btn btn-hapus"><i class="bi bi-trash3 me-1"></i>Hapus</button>
     </form>
-    <a href="/<%= kol %>/<%= encodeURIComponent(d._id) %>/ubah" class="btn btn-primary"><i class="bi bi-pencil-square me-1"></i>Ubah</a>
+    <a href="/<%= kol %>/<%= encodeURIComponent(d._id) %>/ubah" class="btn btn-primary"><i class="bi bi-pencil-square me-1"></i>Ubah</a><% } %>
   </div>
 </header>
 
-<section class="panel mb-3">
+<% if (langkah.stepper) { var st = langkah.stepper; %>
+<ol class="stepper" aria-label="Tahapan status">
+  <% st.langkah.forEach(function (n, i) { %>
+    <li class="<%= i < st.indeks ? 'selesai' : (i === st.indeks ? 'aktif' + (st.catatan ? ' ' + st.catatan.jenis : '') : '') %>"><span class="titik"><%- i < st.indeks ? '<i class="bi bi-check-lg"></i>' : (i + 1) %></span><span class="nama"><%= n %></span></li>
+  <% }); %>
+  <% if (st.catatan && st.indeks === -1) { %><li class="aktif merah"><span class="titik"><i class="bi bi-x-lg"></i></span><span class="nama"><%= st.catatan.teks %></span></li><% } %>
+</ol>
+<% } %>
+
+<% langkah.aksi.forEach(function (a) { %>
+<section class="langkah-berikut">
+  <div><b>Langkah berikutnya</b>
+    <% if (a.hambatan && a.hambatan.length) { %>
+      <ul class="hambatan"><% a.hambatan.forEach(function (h) { %><li><i class="bi bi-x-circle"></i><%= h %></li><% }); %></ul>
+    <% } else { %><span><%= a.info || '' %></span><% } %>
+  </div>
+  <% if (a.metode === 'get') { %>
+    <a href="<%= a.url %>" class="btn btn-primary"><i class="bi <%= a.ikon %> me-1"></i><%= a.label %></a>
+  <% } else if (a.hambatan && a.hambatan.length) { %>
+    <div class="d-flex gap-2"><a href="<%= a.ubah %>" class="btn btn-lembut"><i class="bi bi-pencil-square me-1"></i>Lengkapi data</a><button class="btn btn-primary" disabled><i class="bi <%= a.ikon %> me-1"></i><%= a.label %></button></div>
+  <% } else { %>
+    <form method="post" action="<%= a.url %>" class="d-flex gap-3 align-items-center flex-wrap justify-content-end">
+      <button class="btn btn-primary"><i class="bi <%= a.ikon %> me-1"></i><%= a.label %></button>
+    </form>
+  <% } %>
+</section>
+<% }); %>
+
+<% var barisField = cfg.fields.filter(function (f) { return f.type === 'rows'; }); var pakaiTab = barisField.length > 0; %>
+<% if (pakaiTab) { %>
+<ul class="nav tab-halaman" role="tablist">
+  <li><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t-info" type="button" role="tab">Informasi</button></li>
+  <% barisField.forEach(function (f) { %><li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-<%= f.name %>" type="button" role="tab"><%= f.label %><span class="jml"><%= (d[f.name] || []).length %></span></button></li><% }); %>
+  <li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-terkait" type="button" role="tab">Terkait<span class="jml"><%= rujukan.length %></span></button></li>
+</ul>
+<div class="tab-content">
+<% } %>
+
+<section class="panel mb-3 <%= pakaiTab ? 'tab-pane fade show active' : '' %>" id="t-info">
   <div class="panel-kepala"><span><i class="bi bi-info-circle me-2 text-muted"></i>Informasi</span></div>
   <div class="panel-isi">
     <dl class="daftar-sifat">
       <div><dt><%= cfg.idLabel %></dt><dd class="kode"><%= d._id %></dd></div>
-      <% cfg.fields.filter(function (f) { return f.type !== 'rows'; }).forEach(function (f) { %>
+      <% cfg.fields.filter(function (f) { return f.type !== 'rows' && !f.virtual; }).forEach(function (f) { %>
         <div><dt><%= f.label %></dt><dd>
           <% if (f.type === 'select' && /^status/.test(f.name)) { %><span class="lencana st-<%= String(d[f.name]).toLowerCase() %>"><%= tampil.format(f, d[f.name], peta) %></span>
           <% } else if (f.type === 'bool') { %><span class="lencana <%= d[f.name] ? 'st-ya' : 'st-tidak' %>"><%= d[f.name] ? 'Aktif' : 'Nonaktif' %></span>
           <% } else if (f.type === 'multiref') { %><% if (!(d[f.name] || []).length) { %>-<% } %><% (d[f.name] || []).forEach(function (x) { %><span class="tag"><%= ((peta[f.ref] && peta[f.ref][x]) || x).replace(/^\S+ - /, '') %></span><% }); %>
-          <% } else if (f.type === 'ref' && d[f.name]) { %><a href="/<%= f.ref %>/<%= encodeURIComponent(d[f.name]) %>"><%= tampil.format(f, d[f.name], peta) %></a>
+          <% } else if (f.type === 'ref' && d[f.name]) { %><a <%- tautanRef(f.ref, d[f.name]) %>><%= tampil.format(f, d[f.name], peta) %></a>
           <% } else { %><%= tampil.format(f, d[f.name], peta) %><% } %>
         </dd></div>
       <% }); %>
@@ -36,13 +74,13 @@
 </section>
 
 <% cfg.fields.filter(function (f) { return f.type === 'rows'; }).forEach(function (f) { var baris = d[f.name] || []; %>
-  <section class="panel mb-3">
+  <section class="panel mb-3 tab-pane fade" id="t-<%= f.name %>">
     <div class="panel-kepala"><span><i class="bi bi-list-ul me-2 text-muted"></i><%= f.label %></span><span class="lencana"><%= baris.length %> <%= f.satuan || 'item' %></span></div>
     <% if (!baris.length) { %>
       <div class="kosong py-4"><i class="bi bi-inbox"></i><p class="mb-0 mt-2">Belum ada <%= f.label.toLowerCase() %>.</p></div>
     <% } else { %>
     <div class="table-responsive">
-      <table class="table tabel">
+      <table class="table tabel" data-paginasi>
         <thead><tr><th style="width:3rem">#</th><% f.sub.forEach(function (s) { %><th><%= s.label %></th><% }); %></tr></thead>
         <tbody>
           <% baris.forEach(function (r, i) { %>
@@ -55,19 +93,20 @@
   </section>
 <% }); %>
 
-<section class="panel">
+<section class="panel <%= pakaiTab ? 'tab-pane fade' : '' %>" id="t-terkait">
   <div class="panel-kepala"><span><i class="bi bi-diagram-3 me-2 text-muted"></i>Dipakai oleh data lain</span></div>
   <div class="panel-isi">
     <% if (!rujukan.length) { %>
-      <span class="text-muted"><i class="bi bi-check2-circle me-1 text-success"></i>Tidak ada data lain yang merujuk dokumen ini, jadi dokumen ini boleh dihapus.</span>
+      <span class="text-muted"><i class="bi bi-check2-circle me-1 text-success"></i>Tidak ada data lain yang memakai data ini, jadi boleh dihapus.</span>
     <% } else { %>
       <div class="d-flex flex-wrap gap-2 mb-2">
         <% rujukan.forEach(function (r) { %>
-          <a href="/<%= r.kol %>" class="btn btn-lembut btn-sm"><i class="bi <%= KOLEKSI[r.kol].ikon %> me-1"></i><%= r.n %> <%= KOLEKSI[r.kol].judul %> <code class="ms-1"><%= r.field %></code></a>
+          <a <%- bisa(r.kol) ? 'href="/' + r.kol + '"' : 'style="pointer-events:none"' %> class="btn btn-lembut btn-sm"><i class="bi <%= KOLEKSI[r.kol].ikon %> me-1"></i><%= r.n %> <%= KOLEKSI[r.kol].judul %> <code class="ms-1"><%= r.field %></code></a>
         <% }); %>
       </div>
-      <div class="text-muted small"><i class="bi bi-lock me-1"></i>Dokumen ini tidak dapat dihapus selama masih dirujuk.</div>
+      <div class="text-muted small"><i class="bi bi-lock me-1"></i>Data ini tidak dapat dihapus selama masih dipakai.</div>
     <% } %>
   </div>
 </section>
+<% if (pakaiTab) { %></div><% } %>
 <%- include('partials/bawah') %>

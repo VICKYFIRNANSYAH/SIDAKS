@@ -1,0 +1,42 @@
+<%- include('partials/atas') %>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><a href="/produksi">Produksi</a><i class="bi bi-chevron-right"></i><a href="/produksi/<%= p._id %>"><%= p._id %></a><i class="bi bi-chevron-right"></i><span>Mulai produksi</span></div>
+<header class="kepala">
+  <div>
+    <h1>Mulai produksi <span class="kode fs-5 ms-1 align-middle"><%= p._id %></span></h1>
+    <p><%= menu ? menu.nama_menu : p.id_menu %> &middot; <%= p.jumlah_porsi.toLocaleString('id-ID') %> porsi &middot; <%= dapur ? dapur.nama_dapur : p.id_dapur %></p>
+  </div>
+  <a href="/produksi/<%= p._id %>" class="btn btn-lembut"><i class="bi bi-arrow-left me-1"></i>Kembali</a>
+</header>
+
+<% if (cukup) { %>
+  <div class="callout ok"><i class="bi bi-check-circle"></i><div><b>Stok mencukupi.</b> Saat produksi dimulai, bahan di bawah ini otomatis dikurangi dari stok dapur dan statusnya menjadi Proses.</div></div>
+<% } else { %>
+  <div class="callout bahaya"><i class="bi bi-exclamation-triangle"></i><div><b>Stok belum mencukupi.</b> Terima pembelian bahan yang masih berstatus Dipesan atau lakukan koreksi stok, lalu coba lagi.</div></div>
+<% } %>
+
+<section class="panel mb-3">
+  <div class="panel-kepala"><span>Kebutuhan bahan (resep x <%= p.jumlah_porsi %> porsi)</span><span class="lencana"><%= kebutuhan.length %> bahan</span></div>
+  <div class="table-responsive">
+    <table class="table tabel">
+      <thead><tr><th>Bahan</th><th class="text-end">Per porsi</th><th class="text-end">Dibutuhkan</th><th class="text-end">Stok saat ini</th><th class="text-end">Sisa setelah produksi</th><th>Status</th></tr></thead>
+      <tbody>
+        <% kebutuhan.forEach(function (k) { %>
+          <tr>
+            <td class="text-body"><%= k.nama %> <span class="kode-kecil d-inline ms-1"><%= k.id_bahan %></span></td>
+            <td class="text-end"><%= k.per_porsi.toLocaleString('id-ID') %> <%= k.satuan %></td>
+            <td class="text-end"><%= k.perlu.toLocaleString('id-ID') %> <%= k.satuan %></td>
+            <td class="text-end"><%= k.ada.toLocaleString('id-ID') %> <%= k.satuan %></td>
+            <td class="text-end <%= k.cukup ? '' : 'nilai-rendah' %>"><%= k.sisa.toLocaleString('id-ID') %> <%= k.satuan %></td>
+            <td><span class="lencana <%= k.cukup ? 'st-ya' : 'st-gagal' %>"><%= k.cukup ? 'Cukup' : 'Kurang' %></span></td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<form method="post" action="/produksi/<%= p._id %>/mulai" class="d-flex gap-2 justify-content-end">
+  <a href="/produksi/<%= p._id %>" class="btn btn-lembut">Batal</a>
+  <button class="btn btn-primary" <%= cukup ? '' : 'disabled' %>><i class="bi bi-play-fill me-1"></i>Mulai produksi</button>
+</form>
+<%- include('partials/bawah') %>

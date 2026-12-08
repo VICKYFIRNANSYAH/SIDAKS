@@ -8,8 +8,14 @@
   <script>
     (function () {
       var m = window.matchMedia('(prefers-color-scheme: dark)');
-      var set = function () { document.documentElement.setAttribute('data-bs-theme', m.matches ? 'dark' : 'light'); };
+      var pilih = function () { try { var t = localStorage.getItem('sidaks_tema'); return t === 'terang' || t === 'gelap' ? t : 'sistem'; } catch (e) { return 'sistem'; } };
+      var set = function () {
+        var t = pilih();
+        document.documentElement.setAttribute('data-bs-theme', t === 'gelap' || (t === 'sistem' && m.matches) ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-tema', t);
+      };
       set(); m.addEventListener('change', set);
+      window.terapkanTema = set;
       try {
         var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
         var isReload = (nav && nav.type === 'reload') || (performance.navigation && performance.navigation.type === 1);
@@ -29,7 +35,7 @@
   <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
   <link rel="stylesheet" href="/static/css/style.css">
 </head>
-<body>
+<body class="peran-<%= akun ? akun.peran : 'tamu' %>">
 <div class="intro-layar" id="introLayar" aria-hidden="true">
   <div class="intro-kartu">
     <div class="intro-bingkai">
@@ -47,7 +53,7 @@
       <div class="sidebar-kepala">
         <a href="/" class="brand">
           <img src="/static/img/sidaks-icon-mark.png" alt="Logo SIDAKS" class="brand-logo" width="32" height="32">
-          <span class="brand-teks"><b>SIDAKS</b><small>Distribusi Katering Sekolah</small></span>
+          <span class="brand-teks"><b>SIDAKS</b><small><%= akun ? NAMA_PERAN[akun.peran] : 'Distribusi Katering Sekolah' %></small></span>
         </a>
         <button type="button" class="btn-ikon tombol-tutup-sidebar" id="tutupSidebar" aria-label="Tutup sidebar" title="Tutup sidebar">
           <i class="bi bi-layout-sidebar-inset"></i>
@@ -57,24 +63,43 @@
         <ul class="menu">
           <li><a href="/" class="<%= aktif === '' ? 'aktif' : '' %>" <%- aktif === '' ? 'aria-current="page"' : '' %>><i class="bi bi-house"></i>Beranda</a></li>
         </ul>
-        <% ['Master', 'Transaksi'].forEach(function (grup) { %>
+        <% ['Master', 'Transaksi'].forEach(function (grup) { var daftarMenu = Object.entries(KOLEKSI).filter(function (e) { return e[1].grup === grup && bisa(e[0]); }); if (!daftarMenu.length) return; %>
           <div class="nav-grup"><%= grup === 'Master' ? 'Data master' : 'Transaksi' %></div>
           <ul class="menu">
-            <% Object.entries(KOLEKSI).filter(function (e) { return e[1].grup === grup; }).forEach(function (e) { %>
+            <% daftarMenu.forEach(function (e) { %>
               <li><a href="/<%= e[0] %>" class="<%= aktif === e[0] ? 'aktif' : '' %>" <%- aktif === e[0] ? 'aria-current="page"' : '' %>><i class="bi <%= e[1].ikon %>"></i><%= e[1].judul %></a></li>
             <% }); %>
           </ul>
         <% }); %>
+        <% if (akun && bisaLaporan) { %>
         <div class="nav-grup">Laporan</div>
         <ul class="menu">
-          <li><a href="/aggregates" class="<%= aktif === 'aggregates' ? 'aktif' : '' %>" <%- aktif === 'aggregates' ? 'aria-current="page"' : '' %>><i class="bi bi-bar-chart-line"></i>Aggregates</a></li>
-          <li><a href="/struktur" class="<%= aktif === 'struktur' ? 'aktif' : '' %>" <%- aktif === 'struktur' ? 'aria-current="page"' : '' %>><i class="bi bi-diagram-3"></i>Struktur Database</a></li>
+          <li><a href="/aggregates" class="<%= aktif === 'aggregates' ? 'aktif' : '' %>" <%- aktif === 'aggregates' ? 'aria-current="page"' : '' %>><i class="bi bi-bar-chart-line"></i>Laporan</a></li>
         </ul>
+        <% } %>
       </nav>
-      <div class="side-bawah">Database: <code><%= NAMA_DB %></code></div>
     </div>
   </aside>
   <div class="tirai"></div>
   <main class="isi" id="konten">
+    <div class="topbar">
+      <div class="topbar-kiri">
+        <button type="button" class="btn btn-lembut btn-sm tombol-menu" id="bukaSidebar" aria-controls="sidebarUtama" aria-label="Buka sidebar"><i class="bi bi-layout-sidebar"></i>Menu</button>
+      </div>
+      <div class="pilih-tema" role="group" aria-label="Tema tampilan">
+        <button type="button" data-tema-pilih="terang" title="Terang" aria-label="Tema terang"><i class="bi bi-sun"></i></button>
+        <button type="button" data-tema-pilih="gelap" title="Gelap" aria-label="Tema gelap"><i class="bi bi-moon-stars"></i></button>
+        <button type="button" data-tema-pilih="sistem" title="Ikuti sistem" aria-label="Tema ikut sistem"><i class="bi bi-circle-half"></i></button>
+      </div>
+      <% if (akun) { %>
+      <div class="dropdown menu-akun">
+        <button class="btn btn-lembut btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false"><i class="bi bi-person-circle me-1"></i><span class="d-none d-sm-inline"><%= akun.username %></span></button>
+        <div class="dropdown-menu dropdown-menu-end p-3">
+          <div class="fw-semibold"><%= akun.nama %></div>
+          <div class="text-muted small mb-2"><%= NAMA_PERAN[akun.peran] %> &middot; <%= akun.username %></div>
+          <form method="post" action="/keluar"><button class="btn btn-lembut btn-sm w-100"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button></form>
+        </div>
+      </div>
+      <% } %>
+    </div>
     <div class="wadah">
-      <button type="button" class="btn btn-lembut btn-sm tombol-menu" id="bukaSidebar" aria-controls="sidebarUtama" aria-label="Buka sidebar"><i class="bi bi-layout-sidebar"></i>Menu</button>

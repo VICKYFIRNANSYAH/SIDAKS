@@ -1,0 +1,33 @@
+<%
+  // Komponen pagination standar: ringkasan baris, pilihan jumlah per halaman, dan nomor halaman dengan elipsis
+  var urlHal = function (n, p) { return url({ hal: n, per: p || per }); };
+  var nomor = [];
+  (function () {
+    var set = {1: 1}; set[jumlahHal] = 1;
+    for (var i = hal - 1; i <= hal + 1; i++) if (i >= 1 && i <= jumlahHal) set[i] = 1;
+    var daftar = Object.keys(set).map(Number).sort(function (a, b) { return a - b; });
+    daftar.forEach(function (n, i) { if (i && n - daftar[i - 1] > 1) nomor.push(null); nomor.push(n); });
+  })();
+%>
+<div class="panel-kaki pager">
+  <div class="pager-kiri">
+    <span class="text-muted"><%= total ? 'Menampilkan ' + dari + ' sampai ' + sampai + ' dari ' + total + ' data' + (filterAktif ? ' yang sesuai' : '') : '0 data' %></span>
+    <label class="pager-per text-muted">Baris per halaman
+      <select class="form-select form-select-sm" aria-label="Baris per halaman" onchange="location.href=<%- JSON.stringify(url({ hal: 1, per: '__P__' })) %>.replace('__P__', this.value)">
+        <% PILIHAN_PER.forEach(function (o) { %><option value="<%= o %>" <%= o === per ? 'selected' : '' %>><%= o %></option><% }); %>
+      </select>
+    </label>
+  </div>
+  <% if (jumlahHal > 1) { %>
+  <nav aria-label="Halaman"><ul class="pagination pagination-sm mb-0">
+    <li class="page-item <%= hal === 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= urlHal(1) %>" aria-label="Halaman pertama"><i class="bi bi-chevron-double-left"></i></a></li>
+    <li class="page-item <%= hal === 1 ? 'disabled' : '' %>"><a class="page-link" href="<%= urlHal(hal - 1) %>" aria-label="Sebelumnya"><i class="bi bi-chevron-left"></i></a></li>
+    <% nomor.forEach(function (n) { %>
+      <% if (n === null) { %><li class="page-item disabled"><span class="page-link">&hellip;</span></li>
+      <% } else { %><li class="page-item <%= n === hal ? 'active' : '' %>"><a class="page-link" href="<%= urlHal(n) %>" <%- n === hal ? 'aria-current="page"' : '' %>><%= n %></a></li><% } %>
+    <% }); %>
+    <li class="page-item <%= hal === jumlahHal ? 'disabled' : '' %>"><a class="page-link" href="<%= urlHal(hal + 1) %>" aria-label="Berikutnya"><i class="bi bi-chevron-right"></i></a></li>
+    <li class="page-item <%= hal === jumlahHal ? 'disabled' : '' %>"><a class="page-link" href="<%= urlHal(jumlahHal) %>" aria-label="Halaman terakhir"><i class="bi bi-chevron-double-right"></i></a></li>
+  </ul></nav>
+  <% } %>
+</div>

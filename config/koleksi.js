@@ -7,6 +7,7 @@
 //   ref       -> menyimpan _id dokumen dari koleksi lain (dropdown)
 //   rows      -> array dokumen tersemat (embedded), contoh: resep menu, mutasi stok
 
+const { buatHash } = require('../lib/sandi');
 const JAM = { pattern: '^([01]\\d|2[0-3]):[0-5]\\d$', polaPesan: 'format jam HH:MM' };
 const TELP = { pattern: '^[0-9+\\- ]{6,15}$', polaPesan: '6-15 digit angka' };
 
@@ -64,6 +65,7 @@ const KOLEKSI = {
       { kol: 'pembelian', field: 'id_petugas' },
       { kol: 'produksi', field: 'id_petugas' },
       { kol: 'distribusi', field: 'id_pengemudi' },
+      { kol: 'akun', field: 'id_petugas' },
     ],
   },
 
@@ -109,12 +111,13 @@ const KOLEKSI = {
     dirujuk: [
       { kol: 'siswa', field: 'npsn' },
       { kol: 'distribusi', field: 'npsn' },
+      { kol: 'akun', field: 'npsn' },
     ],
   },
 
   siswa: {
     judul: 'Siswa',
-    keterangan: 'Siswa penerima beserta catatan alerginya',
+    keterangan: 'Siswa penerima makanan',
     ikon: 'bi-people',
     grup: 'Master',
     idField: 'nisn',
@@ -122,50 +125,19 @@ const KOLEKSI = {
     idPattern: '^\\d{10}$', idPolaPesan: 'NISN harus 10 digit angka',
     labelField: 'nama_siswa',
     cari: ['nama_siswa', 'kelas'],
-    kolom: ['nama_siswa', 'kelas', 'jenis_kelamin', 'npsn', 'alergi'],
+    kolom: ['nama_siswa', 'kelas', 'jenis_kelamin', 'npsn'],
     fields: [
       { name: 'nama_siswa', label: 'Nama Siswa', type: 'text', required: true, max: 100 },
       { name: 'kelas', label: 'Kelas', type: 'text', required: true, max: 10 },
       { name: 'jenis_kelamin', label: 'Jenis Kelamin', type: 'select', options: ['L', 'P'], required: true },
       { name: 'npsn', label: 'Sekolah', type: 'ref', ref: 'sekolah', required: true },
-      {
-        name: 'alergi', label: 'Alergi', type: 'rows', satuan: 'alergi', unikSub: 'id_alergen',
-        sub: [
-          { name: 'id_alergen', label: 'Alergen', type: 'ref', ref: 'alergen', required: true },
-          { name: 'tingkat', label: 'Tingkat', type: 'select', options: ['ringan', 'berat'], required: true },
-          { name: 'catatan_medis', label: 'Catatan Medis', type: 'text', max: 200 },
-          { name: 'tanggal_dicatat', label: 'Tanggal Dicatat', type: 'date', required: true },
-        ],
-      },
     ],
     dirujuk: [{ kol: 'distribusi', field: 'penerimaan.nisn' }],
   },
 
-  alergen: {
-    judul: 'Alergen',
-    keterangan: 'Jenis zat pemicu alergi',
-    ikon: 'bi-exclamation-triangle',
-    grup: 'Master',
-    idField: 'id_alergen',
-    idLabel: 'Kode Alergen',
-    prefix: 'A', digit: 2,
-    labelField: 'nama_alergen',
-    cari: ['nama_alergen', 'kategori'],
-    kolom: ['nama_alergen', 'kategori', 'gejala_umum'],
-    fields: [
-      { name: 'nama_alergen', label: 'Nama Alergen', type: 'text', required: true, max: 50, unik: true },
-      { name: 'kategori', label: 'Kategori', type: 'text', required: true, max: 30 },
-      { name: 'gejala_umum', label: 'Gejala Umum', type: 'textarea', max: 200 },
-    ],
-    dirujuk: [
-      { kol: 'siswa', field: 'alergi.id_alergen' },
-      { kol: 'bahan', field: 'alergen.id_alergen' },
-    ],
-  },
-
   bahan: {
     judul: 'Bahan',
-    keterangan: 'Bahan makanan beserta kandungan alergennya',
+    keterangan: 'Bahan makanan beserta satuannya',
     ikon: 'bi-basket',
     grup: 'Master',
     idField: 'id_bahan',
@@ -173,20 +145,12 @@ const KOLEKSI = {
     prefix: 'B', digit: 2,
     labelField: 'nama_bahan',
     cari: ['nama_bahan', 'kategori_bahan'],
-    kolom: ['nama_bahan', 'kategori_bahan', 'satuan', 'alergen'],
+    kolom: ['nama_bahan', 'kategori_bahan', 'satuan'],
     fields: [
       { name: 'nama_bahan', label: 'Nama Bahan', type: 'text', required: true, max: 100, unik: true },
       { name: 'kategori_bahan', label: 'Kategori', type: 'select', required: true,
         options: ['Pokok', 'Protein Hewani', 'Protein Nabati', 'Sayuran', 'Buah', 'Minuman', 'Bumbu dan Minyak'] },
       { name: 'satuan', label: 'Satuan', type: 'select', required: true, options: ['kg', 'gram', 'liter', 'butir', 'buah', 'kotak', 'ikat'] },
-      {
-        name: 'alergen', label: 'Kandungan Alergen', type: 'rows', satuan: 'alergen', unikSub: 'id_alergen',
-        sub: [
-          { name: 'id_alergen', label: 'Alergen', type: 'ref', ref: 'alergen', required: true },
-          { name: 'kadar', label: 'Kadar', type: 'select', options: ['Utama', 'Jejak'], required: true },
-          { name: 'keterangan', label: 'Keterangan', type: 'text', max: 200 },
-        ],
-      },
     ],
     dirujuk: [
       { kol: 'menu', field: 'resep.id_bahan' },
@@ -444,6 +408,71 @@ const KOLEKSI = {
       if (dobel) e.push(`Stok ${doc.id_bahan} di dapur ${doc.id_dapur} sudah ada (${dobel._id}).`);
       doc.stok_tersedia = hitungStok(doc.mutasi);
       if (doc.stok_tersedia < 0) e.push(`Stok menjadi negatif (${doc.stok_tersedia}); periksa jumlah mutasi keluar.`);
+      return e;
+    },
+    dirujuk: [],
+  },
+
+  akun: {
+    judul: 'Akun',
+    keterangan: 'Akun masuk aplikasi beserta perannya',
+    ikon: 'bi-person-lock',
+    grup: 'Master',
+    idField: 'id_akun',
+    idLabel: 'Kode Akun',
+    prefix: 'AK', digit: 2,
+    labelField: 'username',
+    cari: ['username', 'peran'],
+    kolom: ['username', 'peran', 'id_petugas', 'npsn', 'status_aktif', 'terakhir_masuk'],
+    fields: [
+      { name: 'username', label: 'Username', type: 'text', required: true, max: 30, unik: true, pattern: '^[a-z0-9._]{3,30}$', polaPesan: 'huruf kecil, angka, titik, atau garis bawah (3-30 karakter)' },
+      { name: 'kata_sandi', label: 'Kata Sandi', type: 'sandi', virtual: true, min: 6 },
+      { name: 'peran', label: 'Peran', type: 'select', required: true, options: ['admin', 'petugas', 'pic_sekolah', 'pengemudi'] },
+      { name: 'id_petugas', label: 'Petugas (untuk peran petugas dan pengemudi)', type: 'ref', ref: 'petugas' },
+      { name: 'npsn', label: 'Sekolah (untuk peran PIC sekolah)', type: 'ref', ref: 'sekolah' },
+      { name: 'status_aktif', label: 'Akun Aktif', type: 'bool' },
+      { name: 'terakhir_masuk', label: 'Terakhir Masuk', type: 'datetime', sistem: true },
+    ],
+    validasi: async (doc, db, idLama) => {
+      const e = [];
+      const lama = idLama ? await db.collection('akun').findOne({ _id: idLama }) : null;
+      // aturan keterkaitan peran (sama dengan CHECK ck_akun_peran di MySQL)
+      if (doc.peran === 'admin' && (doc.id_petugas || doc.npsn)) e.push('Akun admin tidak boleh dikaitkan dengan petugas atau sekolah.');
+      if (['petugas', 'pengemudi'].includes(doc.peran)) {
+        if (!doc.id_petugas) e.push(`Peran ${doc.peran} wajib dikaitkan dengan satu petugas.`);
+        if (doc.npsn) e.push(`Peran ${doc.peran} tidak boleh dikaitkan dengan sekolah.`);
+        const pt = doc.id_petugas ? await db.collection('petugas').findOne({ _id: doc.id_petugas }) : null;
+        if (pt && doc.peran === 'pengemudi' && pt.jabatan !== 'Pengemudi') e.push(`Peran pengemudi hanya untuk petugas berjabatan Pengemudi (${pt.nama_petugas} adalah ${pt.jabatan}).`);
+        if (pt && doc.peran === 'petugas' && pt.jabatan === 'Pengemudi') e.push(`${pt.nama_petugas} berjabatan Pengemudi, gunakan peran pengemudi.`);
+      }
+      if (doc.peran === 'pic_sekolah') {
+        if (!doc.npsn) e.push('Peran PIC sekolah wajib dikaitkan dengan satu sekolah.');
+        if (doc.id_petugas) e.push('Peran PIC sekolah tidak boleh dikaitkan dengan petugas.');
+      }
+      // satu petugas atau satu sekolah hanya boleh punya satu akun
+      if (doc.id_petugas) {
+        const dobel = await db.collection('akun').findOne({ id_petugas: doc.id_petugas, _id: { $ne: idLama } });
+        if (dobel) e.push(`Petugas ${doc.id_petugas} sudah punya akun (${dobel._id}).`);
+      }
+      if (doc.npsn) {
+        const dobel = await db.collection('akun').findOne({ npsn: doc.npsn, _id: { $ne: idLama } });
+        if (dobel) e.push(`Sekolah ${doc.npsn} sudah punya akun (${dobel._id}).`);
+      }
+      // kata sandi: wajib saat membuat akun; saat mengubah, kosong berarti tidak diganti
+      if (doc.kata_sandi) {
+        doc.kata_sandi_hash = buatHash(doc.kata_sandi);
+      } else if (lama) {
+        doc.kata_sandi_hash = lama.kata_sandi_hash;
+      } else {
+        e.push('Kata sandi wajib diisi untuk akun baru.');
+      }
+      delete doc.kata_sandi;
+      if (lama && lama.terakhir_masuk) doc.terakhir_masuk = lama.terakhir_masuk;
+      // minimal satu admin aktif harus tersisa
+      if (lama && lama.peran === 'admin' && lama.status_aktif && !(doc.peran === 'admin' && doc.status_aktif)) {
+        const lain = await db.collection('akun').countDocuments({ peran: 'admin', status_aktif: true, _id: { $ne: idLama } });
+        if (!lain) e.push('Minimal satu akun admin aktif harus tersisa.');
+      }
       return e;
     },
     dirujuk: [],

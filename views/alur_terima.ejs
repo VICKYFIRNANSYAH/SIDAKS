@@ -1,0 +1,93 @@
+<%- include('partials/atas') %>
+<%
+  var nilai = function (k, bawaan) { return isi[k] !== undefined ? isi[k] : bawaan; };
+  var sekarang = new Date().toTimeString().slice(0, 5);
+  var status = function (nisn) { return ((isi.siswa || {})[nisn] || {}).status || ''; };
+  var ket = function (nisn) { return ((isi.siswa || {})[nisn] || {}).keterangan || ''; };
+%>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><a href="/distribusi">Distribusi</a><i class="bi bi-chevron-right"></i><a href="/distribusi/<%= d._id %>"><%= d._id %></a><i class="bi bi-chevron-right"></i><span>Konfirmasi penerimaan</span></div>
+<header class="kepala">
+  <div>
+    <h1>Konfirmasi penerimaan <span class="kode fs-5 ms-1 align-middle"><%= d._id %></span></h1>
+    <p><%= sekolah ? sekolah.nama_sekolah : d.npsn %> &middot; <%= menu ? menu.nama_menu : '' %> &middot; dikirim <%= d.jumlah_dikirim.toLocaleString('id-ID') %> porsi pukul <%= d.jam_kirim || '-' %></p>
+  </div>
+  <a href="/distribusi/<%= d._id %>" class="btn btn-lembut"><i class="bi bi-arrow-left me-1"></i>Kembali</a>
+</header>
+
+<% if (err.length) { %>
+  <div class="salah" role="alert"><div><strong>Penerimaan belum dapat disimpan.</strong></div><ul><% err.forEach(function (e) { %><li><%= e %></li><% }); %></ul></div>
+<% } %>
+
+<form method="post" action="/distribusi/<%= d._id %>/terima">
+  <section class="panel mb-3">
+    <div class="panel-kepala"><span><i class="bi bi-box-seam me-2 text-muted"></i>Porsi yang diterima</span></div>
+    <div class="panel-isi">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <label class="form-label" for="jumlah_diterima">Jumlah diterima (porsi) <span class="text-danger">*</span></label>
+          <input type="number" class="form-control" id="jumlah_diterima" name="jumlah_diterima" min="0" max="<%= d.jumlah_dikirim %>" step="1" value="<%= nilai('jumlah_diterima', d.jumlah_dikirim) %>" required>
+          <div class="form-text">Dikirim <%= d.jumlah_dikirim %> porsi. Sama dengan dikirim: Diterima. Kurang: Sebagian. Nol: Gagal.</div>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="jam_terima">Jam terima <span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="jam_terima" name="jam_terima" pattern="([01]\d|2[0-3]):[0-5]\d" placeholder="HH:MM" value="<%= nilai('jam_terima', sekarang) %>" required>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel mb-3">
+    <div class="panel-kepala"><span><i class="bi bi-people me-2 text-muted"></i>Penerimaan per siswa <span class="text-muted fw-normal">(opsional)</span></span><span class="lencana"><%= siswa.length %> siswa</span></div>
+    <% if (!siswa.length) { %>
+      <div class="kosong py-4"><p class="mb-0">Belum ada siswa terdaftar di sekolah ini.</p></div>
+    <% } else { %>
+    <div class="table-responsive">
+      <table class="table tabel" data-paginasi>
+        <thead><tr><th>Siswa</th><th>Kelas</th><th style="width:11rem">Status</th><th>Keterangan</th></tr></thead>
+        <tbody>
+          <% siswa.forEach(function (s) { %>
+            <tr>
+              <td class="text-body"><%= s.nama_siswa %> <span class="kode-kecil d-inline ms-1"><%= s._id %></span></td>
+              <td><%= s.kelas %></td>
+              <td>
+                <select class="form-select form-select-sm" name="siswa[<%= s._id %>][status]" aria-label="Status <%= s.nama_siswa %>">
+                  <option value="">Tidak dicatat</option>
+                  <% ['Diterima', 'Tidak Hadir', 'Ditolak'].forEach(function (o) { %><option <%= status(s._id) === o ? 'selected' : '' %>><%= o %></option><% }); %>
+                </select>
+              </td>
+              <td><input type="text" class="form-control form-control-sm" name="siswa[<%= s._id %>][keterangan]" maxlength="200" value="<%= ket(s._id) %>" aria-label="Keterangan <%= s.nama_siswa %>"></td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+    <div class="panel-kaki small text-muted d-flex gap-2 align-items-center">
+      <button type="button" class="btn btn-lembut btn-sm" id="semuaDiterima"><i class="bi bi-check2-all me-1"></i>Tandai semua Diterima</button>
+      Siswa dengan "Tidak dicatat" tidak disimpan.
+    </div>
+    <% } %>
+  </section>
+
+  <section class="panel mb-3">
+    <div class="panel-kepala"><span><i class="bi bi-star me-2 text-muted"></i>Evaluasi menu <span class="text-muted fw-normal">(opsional)</span></span></div>
+    <div class="panel-isi">
+      <div class="row g-3">
+        <div class="col-md-4"><label class="form-label" for="nama_penilai">Penilai</label><input type="text" class="form-control" id="nama_penilai" name="nama_penilai" maxlength="100" value="<%= nilai('nama_penilai', '') %>"></div>
+        <div class="col-md-2"><label class="form-label" for="rating_rasa">Rating (1-5)</label><input type="number" class="form-control" id="rating_rasa" name="rating_rasa" min="1" max="5" value="<%= nilai('rating_rasa', '') %>"></div>
+        <div class="col-md-2"><label class="form-label" for="porsi_sisa">Porsi sisa</label><input type="number" class="form-control" id="porsi_sisa" name="porsi_sisa" min="0" value="<%= nilai('porsi_sisa', '') %>"></div>
+        <div class="col-md-4"><label class="form-label" for="catatan">Catatan</label><input type="text" class="form-control" id="catatan" name="catatan" maxlength="200" value="<%= nilai('catatan', '') %>"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="d-flex gap-2 justify-content-end">
+    <a href="/distribusi/<%= d._id %>" class="btn btn-lembut">Batal</a>
+    <button class="btn btn-primary"><i class="bi bi-clipboard-check me-1"></i>Simpan penerimaan</button>
+  </div>
+</form>
+<script>
+  document.getElementById('semuaDiterima') && document.getElementById('semuaDiterima').addEventListener('click', function () {
+    document.querySelectorAll('select[name$="[status]"]').forEach(function (s) { s.value = 'Diterima'; });
+  });
+</script>
+<%- include('partials/bawah') %>

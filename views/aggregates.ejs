@@ -11,17 +11,37 @@
   }
   var namaDapur = dapur ? (daftarDapur.find(function (d) { return d._id === dapur; }) || {}).nama_dapur : '';
 %>
+<%
+  var KELOMPOK = [
+    { nama: 'Distribusi', ikon: 'bi-send', id: ['rekap-harian', 'penerimaan-sekolah', 'kinerja-pengemudi', 'ringkasan-facet'] },
+    { nama: 'Produksi dan menu', ikon: 'bi-fire', id: ['kinerja-dapur', 'menu-terbanyak', 'evaluasi-menu'] },
+    { nama: 'Bahan dan stok', ikon: 'bi-box-seam', id: ['stok-menipis', 'kebutuhan-bahan', 'belanja-supplier'] }
+  ];
+  var cari = function (id) { return hasil.find(function (q) { return q.id === id; }); };
+  var pertama = hasil[0].id;
+  KELOMPOK.forEach(function (g) { g.id = g.id.filter(function (i) { return cari(i); }); });
+%>
 <div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><span>Laporan</span></div>
 <header class="kepala">
   <div>
-    <h1>Aggregates</h1>
-    <p>Laporan yang dihitung langsung oleh MongoDB lewat aggregation pipeline. Setiap laporan menampilkan hasil dan pipeline yang dijalankan.</p>
+    <h1>Laporan</h1>
+    <p>Angka dan analisis dari data produksi, distribusi, stok, dan belanja. Pilih laporan lewat filter; setiap laporan menjelaskan pertanyaan yang dijawabnya.</p>
   </div>
-  <form class="d-flex gap-2 align-items-end" method="get" action="/aggregates" id="formFilter">
+  <form class="d-flex flex-wrap gap-2 align-items-end form-filter-lap" method="get" action="/aggregates" id="formFilter">
+    <div class="grup-laporan">
+      <label class="form-label" for="pilihLaporan">Laporan</label>
+      <select class="form-select" id="pilihLaporan" name="laporan" aria-label="Pilih laporan">
+    <% KELOMPOK.forEach(function (g) { if (!g.id.length) return; %>
+      <optgroup label="<%= g.nama %>">
+        <% g.id.forEach(function (id) { var q = cari(id); %><option value="<%= q.id %>"><%= q.judul %></option><% }); %>
+      </optgroup>
+    <% }); %>
+  </select>
+    </div>
     <div>
       <label class="form-label" for="filterDapur">Dapur</label>
-      <select class="form-select" id="filterDapur" name="dapur">
-        <option value="">Semua dapur</option>
+      <select class="form-select" id="filterDapur" name="dapur" <%= terkunciDapur ? 'disabled' : '' %>>
+        <% if (!terkunciDapur) { %><option value="">Semua dapur</option><% } %>
         <% daftarDapur.forEach(function (d) { %><option value="<%= d._id %>" <%= d._id === dapur ? 'selected' : '' %>><%= d._id %> - <%= d.nama_dapur %></option><% }); %>
       </select>
     </div>
@@ -30,27 +50,32 @@
 </header>
 
 <% if (dapur) { %>
-  <p class="filter-aktif">Menampilkan data <b><%= namaDapur %></b> saja. Filter ditambahkan sebagai tahap <code>$match</code> di pipeline. <a href="/aggregates">Tampilkan semua dapur</a></p>
+  <p class="filter-aktif">Menampilkan data <b><%= namaDapur %></b> saja. Filter ditambahkan sebagai tahap <code>$match</code> di pipeline. <% if (!terkunciDapur) { %><a href="/aggregates">Tampilkan semua dapur</a><% } %></p>
 <% } %>
 
-<nav class="daftar-laporan" aria-label="Daftar laporan">
-  <% hasil.forEach(function (q) { %><a href="#<%= q.id %>"><%= q.judul %></a><% }); %>
-</nav>
+<dl class="ringkasan ringkasan-5">
+  <% ikhtisar.forEach(function (i) { %><div><dt><i class="bi <%= i.ikon %>"></i><%= i.label %></dt><dd><%= i.nilai %></dd><small class="sub"><%= i.ket %></small></div><% }); %>
+</dl>
 
-<% hasil.forEach(function (q) { %>
-  <section class="panel laporan" id="<%= q.id %>" aria-labelledby="h-<%= q.id %>">
+<div class="laporan-tata">
+<div class="laporan-isi">
+<div class="tab-content">
+<% hasil.forEach(function (q) { var awal = q.id === KELOMPOK[0].id[0]; %>
+  <section class="panel laporan tab-pane fade <%= awal ? 'show active' : '' %>" id="<%= q.id %>" aria-labelledby="h-<%= q.id %>">
     <div class="panel-kepala">
       <h2 id="h-<%= q.id %>" class="h6 mb-0"><%= q.judul %></h2>
-      <span class="meta-laporan">koleksi <code><%= q.koleksi %></code> <span><%= q.baris.length %> baris, <%= q.ms.toLocaleString('id-ID', { maximumFractionDigits: 1 }) %> ms</span></span>
+      <span class="meta-laporan"><span><%= q.baris.length %> baris, <%= q.ms.toLocaleString('id-ID', { maximumFractionDigits: 1 }) %> ms</span></span>
     </div>
     <div class="panel-isi pb-2">
-      <p class="tujuan"><%= q.tujuan %></p>
+      <p class="pertanyaan"><i class="bi <%= q.info.ikon || 'bi-bar-chart' %>"></i><%= q.info.pertanyaan || q.judul %></p>
+      <p class="tujuan"><%= q.info.gunakan || q.tujuan %></p>
+      <% if (q.temuan.length) { %><ul class="temuan"><% q.temuan.forEach(function (t) { %><li><%= t %></li><% }); %></ul><% } %>
     </div>
     <% if (!q.baris.length) { %>
       <div class="kosong py-4"><p class="mb-0">Tidak ada data untuk filter ini.</p></div>
     <% } else { %>
     <div class="table-responsive">
-      <table class="table tabel">
+      <table class="table tabel" data-paginasi>
         <thead><tr>
           <% q.kolom.forEach(function (k) { %><th class="<%= ['angka', 'rupiah', 'persen'].includes(k.tipe) ? 'text-end' : '' %>"><%= k.label %></th><% }); %>
         </tr></thead>
@@ -61,7 +86,7 @@
                 <% if (k.tipe === 'kode') { %>
                   <td><% if (k.tautan) { %><a class="kode" href="/<%= k.tautan %>/<%= encodeURIComponent(v) %>"><%= v %></a><% } else { %><span class="kode"><%= v %></span><% } %></td>
                 <% } else if (['angka', 'rupiah', 'persen'].includes(k.tipe)) { %>
-                  <td class="text-end text-nowrap <%= k.tipe === 'persen' && Number(v) < 80 ? 'nilai-rendah' : '' %>"><%= sel(k, v) %></td>
+                  <td class="text-end text-nowrap <%= k.tipe === 'persen' && Number(v) < 80 ? 'nilai-rendah' : '' %>"><%= sel(k, v) %><% if (q.info.bar === k.key && v != null) { var mk = Math.max.apply(null, q.baris.map(function (x) { return Number(x[k.key]) || 0; }).concat([k.tipe === 'persen' ? 100 : 1])); %><span class="batang-sel"><i style="width:<%= Math.min(100, (Number(v) / mk * 100)).toFixed(1) %>%"></i></span><% } %></td>
                 <% } else { %>
                   <td class="<%= k.key.indexOf('nama_') === 0 ? 'text-body' : '' %>"><%= sel(k, v) %></td>
                 <% } %>
@@ -72,8 +97,13 @@
       </table>
     </div>
     <% } %>
+    <form method="post" action="/aggregates/arsip" class="arsip-laporan">
+      <input type="hidden" name="laporan" value="<%= q.id %>"><input type="hidden" name="dapur" value="<%= dapur %>">
+      <button class="btn btn-lembut btn-sm"><i class="bi bi-archive me-1"></i>Simpan hasil ke arsip</button>
+      <span class="text-muted small">Menyimpan hasil laporan ini ke koleksi <code>arsip_laporan</code> (tahap <code>$out</code>).</span>
+    </form>
     <details class="pipeline">
-      <summary>Lihat pipeline <span class="text-muted">(<%= q.pipeline(dapur).length %> tahap)</span></summary>
+      <summary>Detail teknis: aggregation pipeline <span class="text-muted">(<%= q.pipeline(dapur).length %> tahap)</span></summary>
       <div class="pipeline-isi">
         <div class="d-flex flex-wrap gap-1 mb-2">
           <% q.operator.forEach(function (o) { %><span class="tag"><%= o %></span><% }); %>
@@ -84,4 +114,22 @@
     </details>
   </section>
 <% }); %>
+</div>
+</div>
+</div>
+<script>
+(function () {
+  var sel = document.getElementById('pilihLaporan');
+  if (!sel) return;
+  var panes = document.querySelectorAll('section.laporan');
+  function tampil(id) {
+    panes.forEach(function (p) { var on = p.id === id; p.classList.toggle('show', on); p.classList.toggle('active', on); });
+    sel.value = id;
+    var u = new URL(location.href); u.searchParams.set('laporan', id); history.replaceState(null, '', u);
+  }
+  sel.addEventListener('change', function () { tampil(sel.value); });
+  var awal = new URLSearchParams(location.search).get('laporan') || location.hash.slice(1);
+  tampil(awal && document.getElementById(awal) ? awal : sel.options[0].value);
+})();
+</script>
 <%- include('partials/bawah') %>

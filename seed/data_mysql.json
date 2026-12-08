@@ -168,6 +168,138 @@
    "tanggal_bergabung": "2025-05-05"
   }
  ],
+ "akun": [
+  {
+   "npsn": null,
+   "peran": "admin",
+   "id_akun": "AK01",
+   "username": "admin",
+   "id_petugas": null,
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$8a8562c41aa2c82ef25a428c4438da48$10e15a03d54c0c1ec378b12fea53fa57a8bd0df4c10b934e885a539e1ff5338d"
+  },
+  {
+   "npsn": null,
+   "peran": "petugas",
+   "id_akun": "AK02",
+   "username": "petugas",
+   "id_petugas": "PT01",
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$26f23c55f856a602787341dce38815d9$65aa81cb59f94b501f73c224cb2f1aadcf1529ae77995aff9e5690ed8e425676"
+  },
+  {
+   "npsn": null,
+   "peran": "petugas",
+   "id_akun": "AK03",
+   "username": "petugas2",
+   "id_petugas": "PT07",
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$126d09ccdf23e1543cf8a2387f9109b6$6427e46d5babde239a019d992fa5e69695d5e5a058fc97b36024e2e51cd2e348"
+  },
+  {
+   "npsn": null,
+   "peran": "petugas",
+   "id_akun": "AK04",
+   "username": "petugas3",
+   "id_petugas": "PT13",
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$daa21926deaf0aecb8be6c45632d0583$1cfe88205eea57748d259096c21b2208dc5a6890176932a645e5bf9e84cfbe17"
+  },
+  {
+   "npsn": null,
+   "peran": "pengemudi",
+   "id_akun": "AK05",
+   "username": "pengemudi",
+   "id_petugas": "PT05",
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$b16f19319fb81b8ae19a7af545c3441b$ca566d1bcc67a08ea3bec0d7a2b7b110dff0c6eabaee3dda73fcc4b6e80e6a72"
+  },
+  {
+   "npsn": null,
+   "peran": "pengemudi",
+   "id_akun": "AK06",
+   "username": "pengemudi2",
+   "id_petugas": "PT11",
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$e212ca849b39ad78d7c005c4399331aa$88dbd9eb7bf47dff1f1cf3e32d28a4680462f0c8603120215112b37b885631ff"
+  },
+  {
+   "npsn": null,
+   "peran": "pengemudi",
+   "id_akun": "AK07",
+   "username": "pengemudi3",
+   "id_petugas": "PT17",
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$75572b17490d75500db73cc9737ec6b5$0a4d726213b694691b24885906b158e9bae7002dc366886dab84fe6e734504e9"
+  },
+  {
+   "npsn": "69900001",
+   "peran": "pic_sekolah",
+   "id_akun": "AK08",
+   "username": "pic_sekolah",
+   "id_petugas": null,
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$6b095f25a3e87bc8ae90c129ea93cd7c$b64b3607c4b5672d64ca543b6db493cfba1cfb054de2d31e386cf9aeb9365733"
+  },
+  {
+   "npsn": "69900002",
+   "peran": "pic_sekolah",
+   "id_akun": "AK09",
+   "username": "pic_sekolah2",
+   "id_petugas": null,
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$e733c15fb9dfed4a7ff8ce129bbab743$224cc40b1aac258765d0e7be461f590890fa0477ccde51bc2c80f33a77134bd2"
+  },
+  {
+   "npsn": "69900003",
+   "peran": "pic_sekolah",
+   "id_akun": "AK10",
+   "username": "pic_sekolah3",
+   "id_petugas": null,
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$64b45cd94d2ddccfc2ae0088c0b8e63c$e9e35ba2ff2c61b3ebef717e1ee6917babe358f8762641494d2876f4c7ca0826"
+  },
+  {
+   "npsn": "69900004",
+   "peran": "pic_sekolah",
+   "id_akun": "AK11",
+   "username": "pic_sekolah4",
+   "id_petugas": null,
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$ae889be0a28f72c7087f40bedaf0924a$4ec7e9ae5ba34fcc5dff997d742282f1ef2078c9ff9ac1781fc1abe009e8c82e"
+  },
+  {
+   "npsn": "69900005",
+   "peran": "pic_sekolah",
+   "id_akun": "AK12",
+   "username": "pic_sekolah5",
+   "id_petugas": null,
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$9e5d362a604b994bd3613bcedec902d8$28fb73b1d9ffc9afde02b0b0e5e45318a2c21be649d2ef277886a6b05bedf76d"
+  },
+  {
+   "npsn": "69900006",
+   "peran": "pic_sekolah",
+   "id_akun": "AK13",
+   "username": "pic_sekolah6",
+   "id_petugas": null,
+   "status_aktif": true,
+   "terakhir_masuk": null,
+   "kata_sandi_hash": "scrypt$cb0467d00ef884be4941e3ace91aee93$ab06a3e8f475cf75d673f0f34480b6c4bfea33d470a9aa065ab65e8e78001b60"
+  }
+ ],
  "kendaraan": [
   {
    "jenis": "Mobil Box",
@@ -424,88 +556,6 @@
    "jenis_kelamin": "P"
   }
  ],
- "alergen": [
-  {
-   "kategori": "Protein Hewani",
-   "id_alergen": "A01",
-   "gejala_umum": "Gatal, ruam kulit, sakit perut",
-   "nama_alergen": "Telur"
-  },
-  {
-   "kategori": "Protein Hewani",
-   "id_alergen": "A02",
-   "gejala_umum": "Kembung, diare, ruam kulit",
-   "nama_alergen": "Susu Sapi"
-  },
-  {
-   "kategori": "Kacang-kacangan",
-   "id_alergen": "A03",
-   "gejala_umum": "Bengkak bibir, sesak napas",
-   "nama_alergen": "Kacang Tanah"
-  },
-  {
-   "kategori": "Makanan Laut",
-   "id_alergen": "A04",
-   "gejala_umum": "Gatal, mual, muntah",
-   "nama_alergen": "Ikan dan Seafood"
-  },
-  {
-   "kategori": "Serealia",
-   "id_alergen": "A05",
-   "gejala_umum": "Sakit perut, kembung",
-   "nama_alergen": "Gluten (Gandum)"
-  },
-  {
-   "kategori": "Kacang-kacangan",
-   "id_alergen": "A06",
-   "gejala_umum": null,
-   "nama_alergen": "Kedelai"
-  }
- ],
- "alergi_siswa": [
-  {
-   "nisn": "0151000003",
-   "tingkat": "ringan",
-   "id_alergen": "A01",
-   "catatan_medis": null,
-   "tanggal_dicatat": "2026-07-14"
-  },
-  {
-   "nisn": "0151000006",
-   "tingkat": "berat",
-   "id_alergen": "A02",
-   "catatan_medis": "Intoleransi laktosa, susu diganti air mineral",
-   "tanggal_dicatat": "2026-07-14"
-  },
-  {
-   "nisn": "0151000009",
-   "tingkat": "berat",
-   "id_alergen": "A04",
-   "catatan_medis": "Riwayat sesak napas setelah makan udang",
-   "tanggal_dicatat": "2026-07-15"
-  },
-  {
-   "nisn": "0151000020",
-   "tingkat": "berat",
-   "id_alergen": "A03",
-   "catatan_medis": "Membawa obat antihistamin",
-   "tanggal_dicatat": "2026-07-16"
-  },
-  {
-   "nisn": "0151000020",
-   "tingkat": "ringan",
-   "id_alergen": "A06",
-   "catatan_medis": null,
-   "tanggal_dicatat": "2026-07-16"
-  },
-  {
-   "nisn": "0151000022",
-   "tingkat": "ringan",
-   "id_alergen": "A05",
-   "catatan_medis": null,
-   "tanggal_dicatat": "2026-07-16"
-  }
- ],
  "bahan": [
   {
    "satuan": "kg",
@@ -584,56 +634,6 @@
    "id_bahan": "B13",
    "nama_bahan": "Pisang",
    "kategori_bahan": "Buah"
-  }
- ],
- "bahan_alergen": [
-  {
-   "kadar": "Utama",
-   "id_bahan": "B03",
-   "id_alergen": "A01",
-   "keterangan": null
-  },
-  {
-   "kadar": "Utama",
-   "id_bahan": "B04",
-   "id_alergen": "A04",
-   "keterangan": null
-  },
-  {
-   "kadar": "Utama",
-   "id_bahan": "B05",
-   "id_alergen": "A06",
-   "keterangan": "Tahu berbahan dasar kedelai"
-  },
-  {
-   "kadar": "Utama",
-   "id_bahan": "B06",
-   "id_alergen": "A06",
-   "keterangan": "Tempe berbahan dasar kedelai"
-  },
-  {
-   "kadar": "Utama",
-   "id_bahan": "B09",
-   "id_alergen": "A02",
-   "keterangan": null
-  },
-  {
-   "kadar": "Jejak",
-   "id_bahan": "B10",
-   "id_alergen": "A03",
-   "keterangan": "Minyak dipakai juga untuk menggoreng kacang"
-  },
-  {
-   "kadar": "Utama",
-   "id_bahan": "B11",
-   "id_alergen": "A05",
-   "keterangan": null
-  },
-  {
-   "kadar": "Utama",
-   "id_bahan": "B12",
-   "id_alergen": "A03",
-   "keterangan": null
   }
  ],
  "supplier": [
@@ -1326,7 +1326,7 @@
   },
   {
    "nisn": "0151000006",
-   "keterangan": "Alergi susu, susu diganti air mineral",
+   "keterangan": "Tidak minum susu, diganti air mineral",
    "id_distribusi": "DS02",
    "status_penerimaan": "Ditolak"
   },

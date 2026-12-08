@@ -16,9 +16,16 @@
   </div>
 <% } %>
 
+<% var baris_f = cfg.fields.filter(function (f) { return f.type === 'rows'; }); var tabForm = baris_f.length > 1; %>
 <form method="post" action="<%= mode === 'ubah' ? '/' + kol + '/' + encodeURIComponent(isi._id) + '/ubah' : '/' + kol %>" class="panel">
-  <div class="panel-isi">
-    <div class="row g-4">
+  <% if (tabForm) { %>
+  <ul class="nav tab-halaman tab-form" role="tablist">
+    <li><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tf-data" type="button" role="tab">Data utama</button></li>
+    <% baris_f.forEach(function (f) { %><li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tf-<%= f.name %>" type="button" role="tab"><%= f.label %><span class="jml" data-hitung="<%= f.name %>"><%= (isi[f.name] || []).length %></span></button></li><% }); %>
+  </ul>
+  <% } %>
+  <div class="panel-isi <%= tabForm ? 'tab-content' : '' %>">
+    <div class="row g-4 <%= tabForm ? 'tab-pane fade show active' : '' %>" id="tf-data">
       <div class="col-md-6">
         <label class="form-label" for="f__id"><%= cfg.idLabel %> <span class="text-danger">*</span></label>
         <input type="text" class="form-control" id="f__id" name="_id" value="<%= isi._id %>"
@@ -26,7 +33,7 @@
         <div class="form-text"><%= mode === 'ubah' ? 'Kode tidak dapat diubah.' : (cfg.prefix ? 'Terisi otomatis, boleh diganti.' : cfg.idPolaPesan) %></div>
       </div>
 
-      <% cfg.fields.forEach(function (f) { var nilai = tampil.nilaiInput(f, isi[f.name]); %>
+      <% cfg.fields.forEach(function (f) { if (f.type === 'rows' || f.sistem) return; var nilai = tampil.nilaiInput(f, isi[f.name]); %>
         <% if (f.type === 'bool') { %>
           <div class="col-md-6 d-flex align-items-end">
             <div class="form-check form-switch mb-2">
@@ -50,7 +57,16 @@
             <div class="form-text">Klik untuk memilih, boleh lebih dari satu.</div>
           </fieldset>
 
-        <% } else if (f.type === 'rows') { var baris = isi[f.name] || []; %>
+        <% } else { %>
+          <div class="<%= f.type === 'textarea' ? 'col-12' : 'col-md-6' %>">
+            <label class="form-label" for="f_<%= f.name %>"><%= f.label %><% if (f.required) { %> <span class="text-danger">*</span><% } %></label>
+            <%- include('partials/input', { f: f, nama: f.name, nilai: nilai, opsi: opsi, id: 'f_' + f.name }) %>
+          </div>
+        <% } %>
+      <% }); %>
+    </div>
+    <% baris_f.forEach(function (f) { var baris = isi[f.name] || []; %>
+    <div class="<%= tabForm ? 'tab-pane fade' : 'mt-4' %>" id="tf-<%= f.name %>"><div class="row g-4">
           <div class="col-12">
             <div class="d-flex justify-content-between align-items-center mb-2">
               <span class="form-label mb-0"><%= f.label %><% if (f.minRows) { %> <span class="text-danger">*</span><% } %></span>
@@ -82,15 +98,8 @@
               </tr>
             </template>
           </div>
-
-        <% } else { %>
-          <div class="<%= f.type === 'textarea' ? 'col-12' : 'col-md-6' %>">
-            <label class="form-label" for="f_<%= f.name %>"><%= f.label %><% if (f.required) { %> <span class="text-danger">*</span><% } %></label>
-            <%- include('partials/input', { f: f, nama: f.name, nilai: nilai, opsi: opsi, id: 'f_' + f.name }) %>
-          </div>
-        <% } %>
-      <% }); %>
-    </div>
+    </div></div>
+    <% }); %>
   </div>
   <div class="panel-kaki d-flex justify-content-end gap-2">
     <a href="<%= kembali %>" class="btn btn-lembut">Batal</a>

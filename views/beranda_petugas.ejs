@@ -1,0 +1,67 @@
+<%- include('partials/atas') %>
+<%
+  var fmt = function (n) { return Number(n || 0).toLocaleString('id-ID'); };
+  var hitung = pembelian.length + produksi.length + siap.length + kirim.length;
+%>
+<header class="kepala">
+  <div>
+    <h1><%= dapur.nama_dapur || 'Dapur' %></h1>
+    <p><%= hitung %> pekerjaan menunggu tindakan.</p>
+  </div>
+  <div class="d-flex gap-2 flex-wrap">
+    <a href="/pembelian/baru" class="btn btn-lembut"><i class="bi bi-cart-plus me-1"></i>Catat pembelian</a>
+    <a href="/produksi/baru" class="btn btn-lembut"><i class="bi bi-fire me-1"></i>Catat produksi</a>
+    <a href="/distribusi/baru" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Catat distribusi</a>
+  </div>
+</header>
+
+<div class="papan">
+  <section class="lajur panel">
+    <div class="panel-kepala"><span><i class="bi bi-cart me-1"></i>Belanja</span><span class="lencana st-dipesan"><%= pembelian.length %></span></div>
+    <% if (!pembelian.length) { %><p class="lajur-kosong">Tidak ada pesanan yang menunggu barang.</p><% } %>
+    <% pembelian.forEach(function (p) { %>
+      <a class="kartu-kerja" href="/pembelian/<%= encodeURIComponent(p._id) %>">
+        <b><%= p.nama_supplier || p.id_supplier %></b>
+        <span class="text-muted small">Dipesan <%= tampil.tgl(p.tanggal_pembelian) %> &middot; <%= p._id %></span>
+        <em>Terima barang <i class="bi bi-arrow-right"></i></em>
+      </a>
+    <% }); %>
+  </section>
+
+  <section class="lajur panel">
+    <div class="panel-kepala"><span><i class="bi bi-fire me-1"></i>Produksi</span><span class="lencana st-proses"><%= produksi.length %></span></div>
+    <% if (!produksi.length) { %><p class="lajur-kosong">Tidak ada produksi yang berjalan.</p><% } %>
+    <% produksi.forEach(function (p) { %>
+      <a class="kartu-kerja" href="/produksi/<%= encodeURIComponent(p._id) %>">
+        <b><%= p.nama_menu || p.id_menu %></b>
+        <span class="text-muted small"><%= fmt(p.jumlah_porsi) %> porsi &middot; <%= tampil.tgl(p.tanggal_produksi) %> &middot; <span class="lencana st-<%= String(p.status_produksi).toLowerCase() %>"><%= p.status_produksi %></span></span>
+        <em><%= p.status_produksi === 'Rencana' ? 'Mulai produksi' : 'Selesaikan produksi' %> <i class="bi bi-arrow-right"></i></em>
+      </a>
+    <% }); %>
+  </section>
+
+  <section class="lajur panel">
+    <div class="panel-kepala"><span><i class="bi bi-truck me-1"></i>Pengiriman</span><span class="lencana st-disiapkan"><%= siap.length + kirim.length %></span></div>
+    <% if (!siap.length && !kirim.length) { %><p class="lajur-kosong">Tidak ada pengiriman aktif.</p><% } %>
+    <% siap.concat(kirim).forEach(function (d) { %>
+      <a class="kartu-kerja" href="/distribusi/<%= encodeURIComponent(d._id) %>">
+        <b><%= d.nama_sekolah || d.npsn %></b>
+        <span class="text-muted small"><%= fmt(d.jumlah_dikirim) %> porsi &middot; <span class="lencana st-<%= String(d.status_distribusi).toLowerCase() %>"><%= d.status_distribusi %></span></span>
+        <em><%= d.status_distribusi === 'Disiapkan' ? 'Kirim sekarang' : 'Pantau penerimaan' %> <i class="bi bi-arrow-right"></i></em>
+      </a>
+    <% }); %>
+  </section>
+
+  <section class="lajur panel">
+    <div class="panel-kepala"><span><i class="bi bi-box-seam me-1"></i>Stok menipis</span><span class="lencana st-gagal"><%= stokMenipis.length %></span></div>
+    <% if (!stokMenipis.length) { %><p class="lajur-kosong">Semua stok bahan aman.</p><% } %>
+    <% stokMenipis.forEach(function (s) { %>
+      <a class="kartu-kerja" href="/stok_bahan/<%= encodeURIComponent(s._id) %>">
+        <b><%= s.nama_bahan %></b>
+        <span class="text-muted small">Stok <%= fmt(s.stok_tersedia) %> <%= s.satuan %> dari minimum <%= fmt(s.stok_minimum) %></span>
+        <em>Kurang <%= fmt(s.kekurangan) %> <%= s.satuan %></em>
+      </a>
+    <% }); %>
+  </section>
+</div>
+<%- include('partials/bawah') %>

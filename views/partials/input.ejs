@@ -8,6 +8,8 @@
   <input type="date" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" <%= wajib %>>
 <% } else if (f.type === 'datetime') { %>
   <input type="datetime-local" class="form-control" id="<%= id %>" name="<%= nama %>" value="<%= nilai %>" <%= wajib %>>
+<% } else if (f.type === 'sandi') { %>
+  <input type="password" class="form-control" id="<%= id %>" name="<%= nama %>" autocomplete="new-password" minlength="<%= f.min || 6 %>" placeholder="Kosongkan bila tidak diganti">
 <% } else if (f.type === 'select') { %>
   <select class="form-select" id="<%= id %>" name="<%= nama %>" <%= wajib %>>
     <option value="">-- pilih --</option>

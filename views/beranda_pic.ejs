@@ -1,0 +1,57 @@
+<%- include('partials/atas') %>
+<%
+  var fmt = function (n) { return Number(n || 0).toLocaleString('id-ID'); };
+  var menunggu = tugas.filter(function (d) { return d.status_distribusi === 'Dikirim'; });
+  var disiapkan = tugas.filter(function (d) { return d.status_distribusi === 'Disiapkan'; });
+  var dikirim = tugas.reduce(function (a, d) { return a + (d.jumlah_dikirim || 0); }, 0);
+  var diterima = tugas.reduce(function (a, d) { return a + (d.jumlah_diterima || 0); }, 0);
+  var persen = dikirim ? diterima / dikirim * 100 : 0;
+%>
+<section class="profil-sekolah panel">
+  <div class="ps-ikon"><i class="bi bi-mortarboard"></i></div>
+  <div class="ps-isi">
+    <h1><%= sekolah.nama_sekolah || akun.nama %></h1>
+    <p class="mb-1"><span class="lencana"><%= sekolah.jenjang %></span> NPSN <span class="kode"><%= sekolah._id %></span></p>
+    <p class="text-muted mb-0">PIC: <%= sekolah.nama_pic || '-' %> &middot; dilayani <%= dapurSek.nama_dapur || '-' %></p>
+  </div>
+  <dl class="ps-angka">
+    <div><dt>Siswa</dt><dd><%= fmt(jumlahSiswa) %></dd></div>
+    <div><dt>Porsi diterima</dt><dd><%= fmt(diterima) %></dd></div>
+    <div><dt>Tingkat terima</dt><dd><%= persen.toLocaleString('id-ID', { maximumFractionDigits: 0 }) %>%</dd></div>
+  </dl>
+</section>
+
+<section class="panel mb-3" aria-labelledby="h-menunggu">
+  <div class="panel-kepala"><span id="h-menunggu"><i class="bi bi-bell me-1"></i>Kiriman menunggu konfirmasi</span><span class="text-muted fw-normal small"><%= menunggu.length %> kiriman &middot; <%= disiapkan.length %> masih disiapkan</span></div>
+  <% if (!menunggu.length) { %>
+    <div class="kosong py-4"><i class="bi bi-check2-circle"></i><p class="mb-0 mt-2">Tidak ada kiriman yang perlu dikonfirmasi saat ini.</p></div>
+  <% } else { %>
+  <ul class="peringatan">
+    <% menunggu.forEach(function (d) { %>
+      <li>
+        <i class="bi bi-box2-heart ikon-p kuning"></i>
+        <div><b><%= d.nama_menu || '-' %></b><br><span class="text-muted"><%= fmt(d.jumlah_dikirim) %> porsi &middot; <%= tampil.tgl(d.tanggal_distribusi) %> &middot; tiba <%= d.jam_terima || 'belum tercatat' %></span></div>
+        <a href="/distribusi/<%= encodeURIComponent(d._id) %>" class="btn btn-primary btn-sm">Konfirmasi penerimaan</a>
+      </li>
+    <% }); %>
+  </ul>
+  <% } %>
+</section>
+
+<section class="panel" aria-labelledby="h-riwayat">
+  <div class="panel-kepala"><span id="h-riwayat">Riwayat kiriman ke sekolah</span><a href="/distribusi">Lihat daftar</a></div>
+  <ol class="garis-waktu">
+    <% tugas.forEach(function (d) { %>
+      <li class="gw-<%= String(d.status_distribusi).toLowerCase() %>">
+        <span class="gw-titik"></span>
+        <div class="gw-isi">
+          <div><b><%= tampil.tgl(d.tanggal_distribusi) %></b> &middot; <%= d.nama_menu || '-' %></div>
+          <div class="text-muted small"><%= fmt(d.jumlah_dikirim) %> dikirim, <%= d.jumlah_diterima == null ? 'belum diterima' : fmt(d.jumlah_diterima) + ' diterima' %></div>
+        </div>
+        <span class="lencana st-<%= String(d.status_distribusi).toLowerCase() %>"><%= d.status_distribusi %></span>
+        <a class="kode" href="/distribusi/<%= encodeURIComponent(d._id) %>"><%= d._id %></a>
+      </li>
+    <% }); %>
+  </ol>
+</section>
+<%- include('partials/bawah') %>

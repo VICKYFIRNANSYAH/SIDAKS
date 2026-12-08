@@ -35,7 +35,7 @@
 
 **SIDAKS** adalah aplikasi web untuk mengelola penyediaan makanan katering bagi sekolah, mulai dari pembelian bahan, produksi porsi di dapur, sampai pengiriman ke sekolah. Sistem ini dibuat untuk menggantikan pencatatan manual yang rawan salah hitung: porsi yang dikirim melebihi hasil produksi, sekolah menerima kiriman dari dapur yang bukan penanggung jawabnya, atau data master terhapus padahal masih dipakai transaksi.
 
-Fokus utama sistem adalah **distribusi**. Data menu, bahan, alergen, dan alergi siswa berperan sebagai data pendukung agar setiap porsi yang dikirim dapat ditelusuri asal dapur, menu, dan bahannya.
+Fokus utama sistem adalah **distribusi**. Data menu dan bahan berperan sebagai data pendukung agar setiap porsi yang dikirim dapat ditelusuri asal dapur, menu, dan bahannya.
 
 Aplikasi dibangun dengan **Node.js + Express** dan **driver resmi MongoDB** (tanpa ODM), antarmuka **EJS + Bootstrap 5**, serta validasi berlapis: di aplikasi (tipe, referensi, aturan bisnis) dan di database (validator `$jsonSchema` dan index).
 
@@ -114,7 +114,7 @@ Tema mengikuti pengaturan terang/gelap sistem operasi secara otomatis.
 ## Fitur Unggulan
 
 ### 1. CRUD Lengkap untuk 13 Koleksi
-- **Data master**: dapur, petugas, kendaraan, sekolah, siswa, alergen, bahan, supplier, menu.
+- **Data master**: dapur, petugas, kendaraan, sekolah, siswa, bahan, supplier, menu, akun.
 - **Transaksi**: pembelian bahan, produksi, distribusi (beserta penerimaan siswa dan evaluasi), stok bahan (beserta mutasi).
 - Setiap koleksi memiliki daftar, pencarian, halaman, detail, tambah, ubah, dan hapus.
 - **Kode otomatis** berurutan per koleksi (`D04`, `PT19`, `M08`, `PB08`, `PR07`, `DS10`, `SB27`).
@@ -127,9 +127,9 @@ Tema mengikuti pengaturan terang/gelap sistem operasi secara otomatis.
 | `petugas` | Pegawai dan relawan dapur | - | `dapur` |
 | `kendaraan` | Armada pengantar (plat unik) | - | `dapur` |
 | `sekolah` | Sekolah penerima (NPSN 8 digit) | - | `dapur` |
-| `siswa` | Siswa penerima (NISN 10 digit) | `alergi[]` (alergen, tingkat, catatan) | `sekolah`, `alergen` |
-| `alergen` | Jenis alergen | - | - |
-| `bahan` | Bahan makanan | `alergen[]` (alergen, kadar) | `alergen` |
+| `siswa` | Siswa penerima (NISN 10 digit) | - | `sekolah` |
+| `bahan` | Bahan makanan | - | - |
+| `akun` | Akun masuk beserta peran (kata sandi di-hash scrypt) | - | `petugas`, `sekolah` |
 | `supplier` | Pemasok bahan | `katalog[]` (bahan, harga) | `bahan` |
 | `menu` | Menu beserta kandungan gizi | `resep[]` (bahan per porsi) | `bahan` |
 | `pembelian` | Pembelian bahan oleh dapur | `detail[]` (bahan, jumlah, harga) | `dapur`, `supplier`, `petugas`, `bahan` |
@@ -148,11 +148,12 @@ Tema mengikuti pengaturan terang/gelap sistem operasi secara otomatis.
 
 ### 4. Validasi dan Integritas Data Berlapis
 - **Di aplikasi**: wajib isi, tipe angka/tanggal/waktu, batas nilai, pola (NPSN, NISN, telepon, jam), pilihan tetap, dan keberadaan setiap referensi.
-- **Nama unik tanpa membedakan huruf besar/kecil** (alergen, bahan, plat nomor).
+- **Nama unik tanpa membedakan huruf besar/kecil** (username, bahan, plat nomor).
 - **Proteksi hapus**: dokumen yang masih dirujuk koleksi lain ditolak penghapusannya.
-- **Di database**: validator `$jsonSchema` (`validationLevel: strict`) termasuk isi array tersemat, index pada field rujukan, serta index unik untuk `alergen.nama_alergen`, `kendaraan.plat_nomor`, dan pasangan `stok_bahan(id_dapur, id_bahan)`.
+- **Di database**: validator `$jsonSchema` (`validationLevel: strict`) termasuk isi array tersemat, index pada field rujukan, serta index unik untuk `akun.username` (dan indeks parsial `akun.id_petugas`, `akun.npsn`), `kendaraan.plat_nomor`, dan pasangan `stok_bahan(id_dapur, id_bahan)`.
 - `node seed/uji_validator.js` menguji validator langsung di MongoDB (semua dokumen salah harus ditolak).
-- Halaman **Struktur Database** (`/struktur`) menampilkan koleksi, validator, index, dan contoh dokumen yang dibaca langsung dari MongoDB.
+- Tiga **view** hanya-baca dibuat oleh seed (`v_distribusi_lengkap`, `v_stok_menipis`, `v_akun_pemilik`); `node seed/uji_view_explain.js` menguji view, `explain()` (IXSCAN vs COLLSCAN), dan pemeriksa referensi yatim.
+- Halaman teknis `/struktur` (hanya admin, tidak ada di menu) menampilkan koleksi, validator, index, dan contoh dokumen yang dibaca langsung dari MongoDB.
 
 ### 5. Aggregates
 Halaman **Laporan > Aggregates** (`/aggregates`) menjalankan 10 pipeline dan menampilkan hasil beserta pipeline yang dijalankan (gaya `mongosh`, bisa disalin). Semua laporan dapat disaring per dapur; filter ditambahkan sebagai tahap `$match`.
@@ -164,15 +165,20 @@ Halaman **Laporan > Aggregates** (`/aggregates`) menjalankan 10 pipeline dan men
 | Menu yang paling banyak diproduksi | `produksi` | `$group`, `$lookup`, `$multiply`, `$sort` |
 | Kebutuhan bahan dari seluruh produksi | `produksi` | `$lookup`, `$unwind` array `resep`, `$multiply`, `$addToSet` |
 | Total belanja bahan per supplier | `pembelian` | `$match` + `$ne`, `$unwind` array `detail`, `$size` |
-| Siswa dengan alergi per sekolah | `siswa` | `$unwind` array `alergi`, `$group` kunci gabungan, `$cond` |
 | Bahan di bawah stok minimum | `stok_bahan` | `$match` + `$expr`, `$lookup`, `$subtract` |
 | Rata-rata rating dan sisa makanan per menu | `distribusi` | `$unwind` array `evaluasi`, `$avg`, `$ifNull` |
-| Peringatan alergi pada pengiriman | `distribusi` | `$lookup` dengan `let` + `pipeline`, `$in`, `$filter` |
 | Kinerja pengemudi | `distribusi` | `$split`, `$toInt`, `$avg`, `$lookup` |
+| Rekap distribusi per tanggal | `distribusi` | `$dateToString`, `$group`, `$ifNull` |
+| Ringkasan per status dan sekolah (satu query) | `distribusi` | `$facet`, `$concatArrays`, `$map`, `$replaceRoot` |
 
 Hasil laporan sudah dicocokkan dengan query MySQL pada data yang sama (`../mysql/03_query.sql`).
 
-### 6. Antarmuka
+### 6. Filter, Urutan, Impor, dan Arsip
+- Setiap daftar data punya pencarian, filter dropdown dan rentang tanggal (dibentuk otomatis dari tipe field), urutan kolom, serta chip ringkasan jumlah per status (`$group`).
+- Impor massal CSV/JSON dengan `insertMany()` untuk siswa, bahan, kendaraan, dan petugas; seluruh baris divalidasi dulu dan disimpan semua-atau-tidak.
+- Hasil laporan dapat diarsipkan ke koleksi `arsip_laporan` dengan tahap `$out`.
+
+### 7. Antarmuka
 - Notifikasi berhasil/gagal yang hilang otomatis, dialog konfirmasi sebelum menghapus.
 - Tampilan responsif dengan menu samping yang dapat dibuka di layar kecil.
 - Mode gelap otomatis, tautan "lewati ke konten", dan fokus keyboard yang terlihat.
@@ -186,7 +192,7 @@ Hasil laporan sudah dicocokkan dengan query MySQL pada data yang sama (`../mysql
 aplikasi-katering/
 ├── app.js                  # Server Express: rute beranda dan CRUD generik per koleksi
 ├── config/
-│   ├── koleksi.js          # Definisi 13 koleksi: field, tipe, rujukan, aturan bisnis
+│   ├── koleksi.js          # Definisi 13 koleksi (termasuk akun): field, tipe, rujukan, aturan bisnis
 │   └── aggregates.js       # 10 aggregation pipeline untuk laporan
 ├── lib/
 │   ├── db.js               # Koneksi MongoDB (MONGO_URI, DB_NAME)
@@ -242,7 +248,9 @@ npm install
 npm run seed
 ```
 
-Perintah ini membuat database `db_katering_sekolah` beserta validator, index, dan data contoh (3 dapur, 6 sekolah, 14 siswa, 10 bahan, 6 menu, 4 pembelian, 5 produksi, 8 distribusi).
+Perintah ini membuat database `db_katering_sekolah` beserta validator, index, dan data contoh (3 dapur, 6 sekolah, 24 siswa, 13 bahan, 7 menu, 7 pembelian, 6 produksi, 9 distribusi, 13 akun).
+
+Opsi untuk deploy: `SEED_PASSWORD=...` mengganti kata sandi awal semua akun (bawaan `12345678`), dan `node seed/seed.js --force` diperlukan bila `NODE_ENV=production`.
 
 > **Peringatan:** isi `db_katering_sekolah` yang sudah ada akan dihapus dan diganti data contoh.
 
@@ -285,7 +293,6 @@ Skenario berikut sudah diuji melalui permintaan HTTP ke aplikasi yang berjalan:
 | Total kiriman melebihi sisa porsi produksi | Ditolak |
 | Jumlah diterima lebih besar dari jumlah dikirim | Ditolak |
 | Resep dengan bahan yang sama dua kali | Ditolak |
-| Alergen dengan nama sama beda huruf besar/kecil | Ditolak |
 | Halaman atau koleksi yang tidak ada | Halaman 404 |
 
 ---
@@ -303,6 +310,44 @@ Skenario berikut sudah diuji melalui permintaan HTTP ke aplikasi yang berjalan:
 | **Logo UNESA** | [Universitas Negeri Surabaya](https://www.unesa.ac.id/) (aset lokal `docs/preview/logo_unesa.png`) |
 
 Data contoh (nama dapur, sekolah, siswa, NPSN, NISN) bersifat fiktif dan hanya untuk demonstrasi.
+
+---
+
+## Demo Daring
+
+Aplikasi dapat dicoba di **https://sidaks.codea25.my.id**. Situs ini otomatis dipasang ulang dari repositori GitHub ini setiap ada pembaruan.
+
+## Alur Kerja
+
+Selain CRUD, aplikasi menjalankan alur yang melibatkan beberapa koleksi (`lib/alur.js`):
+
+| Langkah | Efek pada data |
+|---|---|
+| Pembelian: **Terima barang** | status Diterima dan mutasi stok `masuk` per bahan |
+| Produksi: **Mulai produksi** | menghitung kebutuhan bahan dari resep x porsi, menolak bila stok kurang, mutasi stok `keluar`, status Proses |
+| Produksi: **Tandai selesai** | status Selesai (syarat pengiriman) |
+| Distribusi: **Mulai pengiriman** | syarat: kendaraan, pengemudi, produksi Selesai |
+| Distribusi: **Konfirmasi penerimaan** | jumlah diterima menentukan status Diterima, Sebagian, atau Gagal; ceklis siswa dan evaluasi opsional |
+
+Semua aturan diperiksa di server dan stok hanya berubah lewat mutasi.
+
+## Login dan Peran (RBAC)
+
+Semua halaman wajib login (`/masuk`). Sesi memakai cookie bertanda tangan HMAC (`lib/sesi.js`, berisi id akun dan masa berlaku 8 jam); data akun dibaca ulang dari MongoDB tiap request sehingga akun yang dinonaktifkan langsung kehilangan akses. Kata sandi disimpan sebagai hash scrypt dengan salt acak (`lib/sandi.js`), percobaan gagal dibatasi 5 kali per menit. Hak akses ada di satu tempat, `lib/izin.js`.
+
+| Peran | Boleh melihat | Boleh melakukan |
+|---|---|---|
+| `admin` | semua, termasuk Akun dan Laporan | semua CRUD dan alur |
+| `petugas` | data dapurnya sendiri; master hanya baca; Laporan terkunci ke dapurnya | CRUD pembelian, produksi, distribusi, stok; terima barang, mulai produksi, mulai pengiriman |
+| `pengemudi` | hanya pengiriman miliknya | mulai pengiriman |
+| `pic_sekolah` | hanya data sekolahnya | konfirmasi penerimaan |
+
+Akun contoh (kata sandi `12345678`): `admin`; `petugas`, `petugas2`, `petugas3` (satu per dapur); `pengemudi`, `pengemudi2`, `pengemudi3`; `pic_sekolah`, `pic_sekolah2`..`pic_sekolah6` (satu per sekolah). Akun sendiri dan admin aktif terakhir tidak dapat dihapus.
+
+## Tampilan
+
+- **Beranda** berupa dashboard: kartu statistik, grafik per tanggal, status distribusi, peringatan (stok menipis), rating menu, dan distribusi terbaru. Semua angka dihitung dari pipeline aggregate; grafik dibuat dengan CSS/SVG tanpa library.
+- **Daftar data** tiap koleksi dirapikan: judul kolom singkat, array tersemat ditampilkan sebagai jumlah (mis. "3 bahan"), teks panjang dipotong, kolom aksi tetap terlihat.
 
 ---
 

@@ -2,32 +2,75 @@
 <%
   function fieldOf(n) { return cfg.fields.find(function (f) { return f.name === n; }); }
   var tautan = function (d) { return '/' + kol + '/' + encodeURIComponent(d._id); };
+  // Judul kolom dipersingkat supaya tabel tidak melebar; label lengkap tetap dipakai di form dan detail
+  var SINGKAT = {
+    kapasitas_produksi: 'Kapasitas (porsi/hari)', kapasitas_porsi: 'Kapasitas (porsi)', total_kalori: 'Kalori (kkal)',
+    status_aktif: 'Status', jumlah_porsi: 'Porsi', jumlah_dikirim: 'Dikirim', jumlah_diterima: 'Diterima',
+    stok_minimum: 'Minimum', jenis_kelamin: 'JK', status_pembelian: 'Status', status_produksi: 'Status', status_distribusi: 'Status',
+    tanggal_pembelian: 'Tanggal', tanggal_produksi: 'Tanggal', tanggal_distribusi: 'Tanggal',
+    id_pengemudi: 'Pengemudi', id_petugas: 'Petugas', id_kendaraan: 'Kendaraan', id_produksi: 'Produksi', npsn: 'Sekolah',
+    kategori_bahan: 'Kategori', kategori_menu: 'Kategori', alamat_dapur: 'Alamat', alamat_sekolah: 'Alamat', alamat_supplier: 'Alamat',
+    kontak_supplier: 'Kontak', no_telepon: 'Telepon', no_hp: 'No. HP', nama_pic: 'PIC'
+  };
+  function judulKolom(f) {
+    if (SINGKAT[f.name]) return SINGKAT[f.name];
+    if (f.type === 'ref') return KOLEKSI[f.ref].judul;
+    return f.label;
+  }
 %>
 <div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><span><%= cfg.grup === 'Master' ? 'Data master' : 'Transaksi' %></span></div>
 <header class="kepala">
   <div>
     <h1><%= cfg.judul %></h1>
-    <p><%= cfg.keterangan %> &middot; koleksi <code><%= kol %></code></p>
+    <p><%= cfg.keterangan %></p>
   </div>
-  <a href="/<%= kol %>/baru" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah <%= cfg.judul.toLowerCase() %></a>
+  <% if (bisa(kol, 'tulis')) { %><div class="d-flex gap-2 flex-wrap">
+    <% if (['siswa', 'bahan', 'kendaraan', 'petugas'].indexOf(kol) >= 0) { %><a href="/<%= kol %>/impor" class="btn btn-lembut"><i class="bi bi-upload me-1"></i>Impor</a><% } %>
+    <a href="/<%= kol %>/baru" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah <%= cfg.judul.toLowerCase() %></a>
+  </div><% } %>
 </header>
 
-<form class="d-flex flex-wrap gap-2 align-items-center mb-3" method="get" action="/<%= kol %>" role="search">
+<% if (ringkasan) { %>
+<div class="chip-ringkasan" role="group" aria-label="Ringkasan menurut status">
+  <a href="<%= url({ ['f_' + ringkasan.field]: '', hal: '' }) %>" class="<%= !param['f_' + ringkasan.field] ? 'aktif' : '' %>">Semua <b><%= ringkasan.total %></b></a>
+  <% ringkasan.item.forEach(function (it) { %>
+    <a href="<%= url({ ['f_' + ringkasan.field]: it.nama, hal: '' }) %>" class="st-<%= it.nama.toLowerCase() %> <%= param['f_' + ringkasan.field] === it.nama ? 'aktif' : '' %>"><%= it.nama %> <b><%= it.n %></b></a>
+  <% }); %>
+</div>
+<% } %>
+
+<form class="bar-filter" method="get" action="/<%= kol %>" role="search" id="formFilterDaftar">
+  <input type="hidden" name="per" value="<%= per %>">
+  <% if (ringkasan && param['f_' + ringkasan.field]) { %><input type="hidden" name="f_<%= ringkasan.field %>" value="<%= param['f_' + ringkasan.field] %>"><% } %>
+  <% if (urut) { %><input type="hidden" name="urut" value="<%= urut %>"><input type="hidden" name="arah" value="<%= arah %>"><% } %>
   <div class="cari">
     <i class="bi bi-search"></i>
     <input type="search" class="form-control" name="q" value="<%= q %>" aria-label="Cari" placeholder="Cari <%= cfg.idLabel.toLowerCase() %> atau <%= cfg.cari.join(', ').replace(/_/g, ' ') %>">
   </div>
-  <button class="btn btn-lembut">Cari</button>
-  <% if (q) { %><a class="btn btn-link text-decoration-none" href="/<%= kol %>"><i class="bi bi-x-circle me-1"></i>Hapus pencarian</a><% } %>
+  <% fieldFilter.forEach(function (x) { %>
+    <select class="form-select filter-sel" name="f_<%= x.f.name %>" aria-label="Filter <%= judulKolom(x.f) %>">
+      <option value="">Semua <%= judulKolom(x.f).toLowerCase() %></option>
+      <% x.pilihan.forEach(function (o) { %><option value="<%= o.value %>" <%= param['f_' + x.f.name] === o.value ? 'selected' : '' %>><%= o.label %></option><% }); %>
+    </select>
+  <% }); %>
+  <% if (fieldTanggal) { %>
+    <div class="rentang-tgl" title="Rentang <%= fieldTanggal.label.toLowerCase() %>">
+      <input type="date" class="form-control" name="dari" value="<%= dari_tgl %>" aria-label="Dari tanggal">
+      <span>s/d</span>
+      <input type="date" class="form-control" name="sampai" value="<%= sampai_tgl %>" aria-label="Sampai tanggal">
+    </div>
+  <% } %>
+  <button class="btn btn-lembut"><i class="bi bi-funnel me-1"></i>Terapkan</button>
+  <% if (filterAktif) { %><a class="btn btn-link text-decoration-none" href="/<%= kol %>"><i class="bi bi-x-circle me-1"></i>Atur ulang</a><% } %>
 </form>
 
 <div class="panel">
   <% if (!docs.length) { %>
     <div class="kosong">
-      <i class="bi <%= q ? 'bi-search' : cfg.ikon %>"></i>
-      <h2 class="h5 mt-3 text-body"><%= q ? 'Tidak ada yang cocok dengan "' + q + '"' : 'Belum ada data ' + cfg.judul.toLowerCase() %></h2>
-      <p class="mb-3"><%= q ? 'Coba kata kunci lain atau hapus pencarian.' : 'Tambahkan data pertama untuk koleksi ini.' %></p>
-      <% if (!q) { %><a href="/<%= kol %>/baru" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah <%= cfg.judul.toLowerCase() %></a><% } %>
+      <i class="bi <%= filterAktif ? 'bi-search' : cfg.ikon %>"></i>
+      <h2 class="h5 mt-3 text-body"><%= filterAktif ? 'Tidak ada data yang sesuai filter' : 'Belum ada data ' + cfg.judul.toLowerCase() %></h2>
+      <p class="mb-3"><%= filterAktif ? 'Ubah kata kunci atau filter, atau atur ulang untuk melihat semua data.' : 'Tambahkan data pertama untuk daftar ini.' %></p>
+      <% if (filterAktif) { %><a href="/<%= kol %>" class="btn btn-lembut">Atur ulang filter</a><% } else if (bisa(kol, 'tulis')) { %><a href="/<%= kol %>/baru" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Tambah <%= cfg.judul.toLowerCase() %></a><% } %>
     </div>
   <% } else { %>
   <div class="table-responsive">
@@ -37,9 +80,13 @@
           <th><%= cfg.idLabel %></th>
           <% cfg.kolom.forEach(function (c) { %>
             <% var fh = c.charAt(0) === '$' ? null : fieldOf(c); var kanan = fh ? fh.type === 'number' : cfg.hitung[c].rupiah; %>
-            <th class="<%= kanan ? 'text-end' : '' %>"><%= fh ? fh.label : cfg.hitung[c].label %></th>
+            <% var bisaUrut = kolomUrut.includes(c); var arahBaru = (urut === c && arah === 'asc') ? 'desc' : 'asc'; %>
+            <th class="<%= kanan ? 'text-end' : '' %>" <%- urut === c ? 'aria-sort="' + (arah === 'asc' ? 'ascending' : 'descending') + '"' : '' %>>
+              <% if (bisaUrut) { %><a class="urut-kolom <%= urut === c ? 'aktif' : '' %>" href="<%= url({ urut: c, arah: arahBaru, hal: '' }) %>"><%= judulKolom(fh) %><i class="bi <%= urut === c ? (arah === 'asc' ? 'bi-sort-up' : 'bi-sort-down') : 'bi-arrow-down-up' %>"></i></a>
+              <% } else { %><%= fh ? judulKolom(fh) : cfg.hitung[c].label %><% } %>
+            </th>
           <% }); %>
-          <th class="text-end"><span class="visually-hidden">Aksi</span></th>
+          <th class="aksi-sel text-end"><span class="visually-hidden">Aksi</span></th>
         </tr>
       </thead>
       <tbody>
@@ -50,32 +97,36 @@
               <% if (c.charAt(0) === '$') { var h = cfg.hitung[c]; var v = h.fn(d); %>
                 <td class="<%= h.rupiah ? 'text-end text-body text-nowrap' : '' %>"><%= h.rupiah ? tampil.rupiah(v) : v %></td>
               <% } else { var f = fieldOf(c); var nilai = tampil.format(f, d[c], peta); %>
-                <td class="<%= f.type === 'number' ? 'text-end' : '' %>">
+                <td class="<%= f.type === 'number' ? 'text-end' : (f.type === 'date' || f.type === 'datetime' ? 'text-nowrap' : '') %>">
                   <% if (f.type === 'select' && /^status/.test(f.name)) { %>
                     <span class="lencana st-<%= String(d[c]).toLowerCase() %>"><%= nilai %></span>
                   <% } else if (f.type === 'bool') { %>
                     <span class="lencana <%= d[c] ? 'st-ya' : 'st-tidak' %>"><%= d[c] ? 'Aktif' : 'Nonaktif' %></span>
+                  <% } else if (f.type === 'rows') { var n = (d[c] || []).length; %>
+                    <% if (n) { %><span class="jumlah-baris"><b><%= n %></b> <%= f.satuan || 'item' %></span><% } else { %><span class="text-muted">-</span><% } %>
+                  <% } else if (f.type === 'text' || f.type === 'textarea') { %>
+                    <span class="potong<%= f.type === 'textarea' ? ' potong-lebar' : '' %>" title="<%= nilai %>"><%= nilai %></span>
                   <% } else if (f.type === 'multiref') { %>
                     <% if (!(d[c] || []).length) { %><span class="text-muted">-</span><% } %>
                     <% (d[c] || []).forEach(function (x) { %><span class="tag"><%= ((peta[f.ref] && peta[f.ref][x]) || x).replace(/^\S+ - /, '') %></span><% }); %>
                   <% } else if (f.type === 'ref') { var pisah = nilai.indexOf(' - '); %>
                     <% if (pisah > 0) { %>
-                      <a href="/<%= f.ref %>/<%= encodeURIComponent(d[c]) %>" class="text-body text-decoration-none d-block"><%= nilai.slice(pisah + 3) %></a>
+                      <a <%- tautanRef(f.ref, d[c]) %> class="text-body text-decoration-none d-block"><%= nilai.slice(pisah + 3) %></a>
                       <span class="kode-kecil"><%= d[c] %></span>
                     <% } else { %>
-                      <a href="/<%= f.ref %>/<%= encodeURIComponent(d[c]) %>" class="kode"><%= d[c] %></a>
+                      <a <%- tautanRef(f.ref, d[c]) %> class="kode"><%= d[c] %></a>
                     <% } %>
                   <% } else { %><%= nilai %><% } %>
                 </td>
               <% } %>
             <% }); %>
-            <td class="text-end text-nowrap">
+            <td class="aksi-sel text-end text-nowrap">
               <div class="aksi-baris">
                 <a href="<%= tautan(d) %>" class="btn-ikon" title="Detail" aria-label="Detail <%= d._id %>"><i class="bi bi-eye"></i></a>
-                <a href="<%= tautan(d) %>/ubah" class="btn-ikon" title="Ubah" aria-label="Ubah <%= d._id %>"><i class="bi bi-pencil"></i></a>
+                <% if (bisa(kol, 'tulis')) { %><a href="<%= tautan(d) %>/ubah" class="btn-ikon" title="Ubah" aria-label="Ubah <%= d._id %>"><i class="bi bi-pencil"></i></a>
                 <form method="post" action="<%= tautan(d) %>/hapus" class="d-inline form-hapus" data-nama="<%= cfg.judul %> <%= d._id %>">
                   <button class="btn-ikon bahaya" title="Hapus" aria-label="Hapus <%= d._id %>"><i class="bi bi-trash3"></i></button>
-                </form>
+                </form><% } %>
               </div>
             </td>
           </tr>
@@ -84,15 +135,6 @@
     </table>
   </div>
   <% } %>
-  <div class="panel-kaki d-flex justify-content-between align-items-center small">
-    <span class="text-muted"><%= total %> data<%= q ? ' cocok' : '' %><% if (jumlahHal > 1) { %> &middot; halaman <%= hal %> dari <%= jumlahHal %><% } %></span>
-    <% if (jumlahHal > 1) { %>
-      <nav aria-label="Halaman"><ul class="pagination pagination-sm mb-0">
-        <% for (var i = 1; i <= jumlahHal; i++) { %>
-          <li class="page-item <%= i === hal ? 'active' : '' %>"><a class="page-link" href="/<%= kol %>?hal=<%= i %><%= q ? '&q=' + encodeURIComponent(q) : '' %>"><%= i %></a></li>
-        <% } %>
-      </ul></nav>
-    <% } %>
-  </div>
+  <%- include('partials/halaman') %>
 </div>
 <%- include('partials/bawah') %>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= judul %> | SIDAKS</title>
+  <script>
+    (function () {
+      var m = window.matchMedia('(prefers-color-scheme: dark)');
+      var pilih = function () { try { var t = localStorage.getItem('sidaks_tema'); return t === 'terang' || t === 'gelap' ? t : 'sistem'; } catch (e) { return 'sistem'; } };
+      var set = function () { var t = pilih(); document.documentElement.setAttribute('data-bs-theme', t === 'gelap' || (t === 'sistem' && m.matches) ? 'dark' : 'light'); };
+      set(); m.addEventListener('change', set);
+    })();
+  </script>
+  <link rel="icon" type="image/png" href="/static/img/sidaks-icon-mark.png">
+  <link rel="stylesheet" href="/vendor/font/plus-jakarta-sans/index.css">
+  <link rel="stylesheet" href="/vendor/font/jetbrains-mono/index.css">
+  <link rel="stylesheet" href="/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/vendor/icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="halaman-masuk">
+<main class="kartu-masuk">
+  <div class="text-center mb-4">
+    <img src="/static/img/sidaks-icon-mark.png" alt="Logo SIDAKS" width="56" height="56">
+    <h1 class="h4 mt-2 mb-1">Masuk ke SIDAKS</h1>
+    <p class="text-muted mb-0">Sistem Informasi Distribusi Katering Sekolah</p>
+  </div>
+  <% if (err) { %><div class="alert alert-danger py-2" role="alert"><%= err %></div><% } %>
+  <form method="post" action="/masuk" class="panel panel-isi" autocomplete="on">
+    <input type="hidden" name="lanjut" value="<%= lanjut %>">
+    <div class="mb-3">
+      <label class="form-label" for="username">Username</label>
+      <input class="form-control" id="username" name="username" value="<%= username %>" required autofocus autocomplete="username" autocapitalize="none">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="kata_sandi">Kata sandi</label>
+      <input class="form-control" type="password" id="kata_sandi" name="kata_sandi" required autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary w-100"><i class="bi bi-box-arrow-in-right me-1"></i>Masuk</button>
+  </form>
+</main>
+</body>
+</html>

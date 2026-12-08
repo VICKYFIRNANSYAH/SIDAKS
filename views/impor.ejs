@@ -1,0 +1,29 @@
+<%- include('partials/atas') %>
+<%
+  var kolom = cfg.fields.filter(function (f) { return f.type !== 'rows' && f.type !== 'sandi' && f.type !== 'multiref'; });
+  var kepala = [cfg.idField].concat(kolom.map(function (f) { return f.name; }));
+%>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><a href="/<%= kol %>"><%= cfg.judul %></a><i class="bi bi-chevron-right"></i><span>Impor</span></div>
+<header class="kepala">
+  <div>
+    <h1>Impor <%= cfg.judul.toLowerCase() %></h1>
+    <p>Tambahkan banyak data sekaligus dari CSV atau JSON. Seluruh baris diperiksa lebih dulu; jika ada satu yang salah, tidak ada data yang disimpan.</p>
+  </div>
+  <a href="/<%= kol %>" class="btn btn-lembut"><i class="bi bi-arrow-left me-1"></i>Kembali</a>
+</header>
+<% if (err.length) { %>
+  <div class="salah" role="alert"><div><strong>Data belum dapat diimpor.</strong></div><ul><% err.forEach(function (e) { %><li><%= e %></li><% }); %></ul></div>
+<% } %>
+<form method="post" action="/<%= kol %>/impor" class="panel">
+  <div class="panel-isi">
+    <p class="mb-2">Baris pertama berisi judul kolom, dipisah koma, titik koma, atau tab. <%= cfg.prefix ? 'Kolom kode boleh dikosongkan, nanti dibuat otomatis.' : 'Kolom kode wajib diisi.' %></p>
+    <p class="mb-3"><code><%= kepala.join(',') %></code></p>
+    <label class="form-label" for="data">Data CSV atau JSON</label>
+    <textarea class="form-control kode-area" id="data" name="data" rows="12" spellcheck="false" required><%= teks %></textarea>
+  </div>
+  <div class="panel-kaki d-flex justify-content-end gap-2">
+    <a href="/<%= kol %>" class="btn btn-lembut">Batal</a>
+    <button class="btn btn-primary"><i class="bi bi-upload me-1"></i>Impor data</button>
+  </div>
+</form>
+<%- include('partials/bawah') %>

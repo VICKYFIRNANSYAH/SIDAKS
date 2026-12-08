@@ -4,23 +4,28 @@
     return JSON.stringify(o, function (k, v) { return v; }, 2).replace(/"([A-Za-z_$][\w$]*)":/g, '$1:');
   };
 %>
-<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><span>Struktur Database</span></div>
+<div class="remah"><a href="/">Beranda</a><i class="bi bi-chevron-right"></i><span>Struktur Data</span></div>
 <header class="kepala">
   <div>
-    <h1>Struktur Database</h1>
+    <h1>Struktur Data</h1>
     <p>Informasi ini dibaca langsung dari MongoDB (<code>listCollections</code>, <code>indexes</code>, dan <code>countDocuments</code>) pada database <code><%= NAMA_DB %></code>.</p>
   </div>
 </header>
 
-<section class="panel">
+<ul class="nav tab-halaman" role="tablist">
+  <li><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#t-ringkasan" type="button" role="tab">Ringkasan<span class="jml"><%= koleksi.length %></span></button></li>
+  <li><button class="nav-link" data-bs-toggle="tab" data-bs-target="#t-validator" type="button" role="tab">Validator dan contoh</button></li>
+</ul>
+<div class="tab-content">
+<section class="panel tab-pane fade show active" id="t-ringkasan">
   <div class="panel-kepala"><h2 class="h6 mb-0">Ringkasan koleksi</h2><span class="meta-laporan"><%= koleksi.length %> koleksi, <%= koleksi.reduce(function (s, k) { return s + k.jumlah; }, 0) %> dokumen</span></div>
   <div class="table-responsive">
-    <table class="table tabel">
+    <table class="table tabel" data-paginasi>
       <thead><tr><th>Koleksi</th><th class="text-end">Dokumen</th><th>Field wajib (validator)</th><th>Array tersemat</th><th>Index</th></tr></thead>
       <tbody>
         <% koleksi.forEach(function (k) { %>
           <tr>
-            <td><a class="kode" href="#k-<%= k.nama %>"><%= k.nama %></a></td>
+            <td><a class="kode" href="#k-<%= k.nama %>" data-buka-validator><%= k.nama %></a></td>
             <td class="text-end"><%= k.jumlah %></td>
             <td><%= k.wajib.join(', ') %></td>
             <td><%= k.tersemat.length ? k.tersemat.join(', ') : '-' %></td>
@@ -32,6 +37,7 @@
   </div>
 </section>
 
+<div class="tab-pane fade" id="t-validator">
 <% koleksi.forEach(function (k) { %>
   <section class="panel laporan" id="k-<%= k.nama %>">
     <div class="panel-kepala">
@@ -48,4 +54,6 @@
     </details>
   </section>
 <% }); %>
+</div>
+</div>
 <%- include('partials/bawah') %>

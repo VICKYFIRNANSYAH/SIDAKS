@@ -1,0 +1,40 @@
+<%- include('partials/atas') %>
+<%
+  var fmt = function (n) { return Number(n || 0).toLocaleString('id-ID'); };
+  var tunggu = tugas.filter(function (d) { return d.status_distribusi === 'Disiapkan'; });
+  var jalan = tugas.filter(function (d) { return d.status_distribusi === 'Dikirim'; });
+  var selesai = tugas.filter(function (d) { return !['Disiapkan', 'Dikirim'].includes(d.status_distribusi); });
+  var kartu = function (d, aksi) { %>
+    <article class="kartu-tugas">
+      <div class="kt-atas"><span class="kode"><%= d._id %></span><span class="lencana st-<%= String(d.status_distribusi).toLowerCase() %>"><%= d.status_distribusi %></span></div>
+      <h3><%= d.nama_sekolah || d.npsn %></h3>
+      <p class="kt-menu"><i class="bi bi-egg-fried"></i><%= d.nama_menu || '-' %></p>
+      <dl class="kt-info">
+        <div><dt>Porsi</dt><dd><%= fmt(d.jumlah_dikirim) %></dd></div>
+        <div><dt>Tanggal</dt><dd><%= tampil.tgl(d.tanggal_distribusi) %></dd></div>
+        <div><dt>Kendaraan</dt><dd><%= d.plat_nomor || '-' %></dd></div>
+      </dl>
+      <% if (aksi) { %><a href="/distribusi/<%= encodeURIComponent(d._id) %>" class="btn btn-primary btn-lg w-100"><i class="bi bi-truck me-1"></i><%= aksi %></a>
+      <% } else { %><a href="/distribusi/<%= encodeURIComponent(d._id) %>" class="btn btn-lembut w-100">Lihat rincian</a><% } %>
+    </article>
+<% }; %>
+<div class="lajur-ponsel">
+  <header class="salam">
+    <p class="salam-kecil"><i class="bi bi-truck"></i> Pengemudi</p>
+    <h1><%= akun.nama %></h1>
+    <p>Menunggu diantar: <%= tunggu.length %> &middot; Dalam perjalanan: <%= jalan.length %></p>
+  </header>
+
+  <h2 class="judul-lajur">Siap diantar <span><%= tunggu.length %></span></h2>
+  <% if (!tunggu.length) { %><div class="kosong panel"><i class="bi bi-check2-circle"></i><p class="mb-0 mt-2">Tidak ada pengiriman yang menunggu.</p></div><% } %>
+  <% tunggu.forEach(function (d) { kartu(d, 'Mulai pengiriman'); }); %>
+
+  <% if (jalan.length) { %>
+  <h2 class="judul-lajur">Sedang di jalan <span><%= jalan.length %></span></h2>
+  <% jalan.forEach(function (d) { kartu(d, null); }); } %>
+
+  <% if (selesai.length) { %>
+  <h2 class="judul-lajur">Riwayat <span><%= selesai.length %></span></h2>
+  <% selesai.forEach(function (d) { kartu(d, null); }); } %>
+</div>
+<%- include('partials/bawah') %>

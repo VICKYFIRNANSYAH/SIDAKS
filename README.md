@@ -128,7 +128,7 @@ Akun awal dari seeder (kata sandi `12345678`): `admin`; `petugas`, `petugas2`, `
 ### 2. Pemodelan dokumen (embedded dan referenced)
 | Koleksi | Keterangan | Data tersemat | Rujukan ke |
 |---|---|---|---|
-| `dapur` | Dapur SPPG | - | - |
+| `dapur` | Dapur | - | - |
 | `petugas` | Pegawai dan relawan dapur | - | `dapur` |
 | `kendaraan` | Armada pengantar (plat unik) | - | `dapur` |
 | `sekolah` | Sekolah penerima (NPSN 8 digit) | - | `dapur` |

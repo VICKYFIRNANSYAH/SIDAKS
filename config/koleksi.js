@@ -17,7 +17,7 @@ const hitungStok = (mutasi) => Math.round((mutasi || []).reduce((s, m) => s + (m
 const KOLEKSI = {
   dapur: {
     judul: 'Dapur',
-    keterangan: 'Dapur SPPG yang memasak dan mengirim makanan',
+    keterangan: 'Dapur yang memasak dan mengirim makanan',
     ikon: 'bi-building',
     grup: 'Master',
     idField: 'id_dapur',
@@ -56,7 +56,7 @@ const KOLEKSI = {
     fields: [
       { name: 'nama_petugas', label: 'Nama Petugas', type: 'text', required: true, max: 100 },
       { name: 'jabatan', label: 'Jabatan', type: 'select', required: true,
-        options: ['Kepala SPPG', 'Ahli Gizi', 'Akuntan', 'Juru Masak', 'Pengemudi', 'Relawan'] },
+        options: ['Kepala Dapur', 'Ahli Gizi', 'Akuntan', 'Juru Masak', 'Pengemudi', 'Relawan'] },
       { name: 'no_hp', label: 'No. HP', type: 'text', required: true, ...TELP },
       { name: 'tanggal_bergabung', label: 'Tanggal Bergabung', type: 'date', required: true },
       { name: 'id_dapur', label: 'Dapur', type: 'ref', ref: 'dapur', required: true },

@@ -2,21 +2,21 @@
  "dapur": [
   {
    "id_dapur": "D01",
-   "nama_dapur": "SPPG Sukamaju 01",
+   "nama_dapur": "Dapur Sukamaju 01",
    "no_telepon": "021-5550101",
    "alamat_dapur": "Jl. Merdeka No. 10, Kec. Sukamaju",
    "kapasitas_produksi": 3000
   },
   {
    "id_dapur": "D02",
-   "nama_dapur": "SPPG Sukamaju 02",
+   "nama_dapur": "Dapur Sukamaju 02",
    "no_telepon": "021-5550102",
    "alamat_dapur": "Jl. Pahlawan No. 25, Kec. Sukamaju",
    "kapasitas_produksi": 2500
   },
   {
    "id_dapur": "D03",
-   "nama_dapur": "SPPG Sukamaju 03",
+   "nama_dapur": "Dapur Sukamaju 03",
    "no_telepon": "021-5550103",
    "alamat_dapur": "Jl. Kenanga No. 7, Kec. Sukamaju",
    "kapasitas_produksi": 2000
@@ -25,7 +25,7 @@
  "petugas": [
   {
    "no_hp": "0812-0000-0101",
-   "jabatan": "Kepala SPPG",
+   "jabatan": "Kepala Dapur",
    "id_dapur": "D01",
    "id_petugas": "PT01",
    "nama_petugas": "Rahmat Hidayat",
@@ -73,7 +73,7 @@
   },
   {
    "no_hp": "0812-0000-0201",
-   "jabatan": "Kepala SPPG",
+   "jabatan": "Kepala Dapur",
    "id_dapur": "D02",
    "id_petugas": "PT07",
    "nama_petugas": "Hendra Wijaya",
@@ -121,7 +121,7 @@
   },
   {
    "no_hp": "0812-0000-0301",
-   "jabatan": "Kepala SPPG",
+   "jabatan": "Kepala Dapur",
    "id_dapur": "D03",
    "id_petugas": "PT13",
    "nama_petugas": "Bambang Kurniawan",

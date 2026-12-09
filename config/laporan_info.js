@@ -62,7 +62,7 @@ const INFO = {
   'kinerja-pengemudi': {
     ikon: 'bi-truck', bar: 'rata_menit',
     pertanyaan: 'Berapa lama rata-rata perjalanan tiap pengemudi?',
-    gunakan: 'Dipakai kepala SPPG untuk membagi rute dan melihat pengiriman yang terlalu lama.',
+    gunakan: 'Dipakai kepala dapur untuk membagi rute dan melihat pengiriman yang terlalu lama.',
     temuan: (b) => { if (!b.length) return []; const c = min_(b, 'rata_menit'); const l = maks(b, 'rata_menit'); return [`Perjalanan tercepat: ${c.nama_petugas} (${n(c.rata_menit)} menit). Terlama: ${l.nama_petugas} (${n(l.rata_menit)} menit).`]; },
   },
   'rekap-harian': {

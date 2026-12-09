@@ -1,0 +1,4 @@
+plat_nomor,jenis,kapasitas_porsi,id_dapur
+Z 1001 SM,Mobil Box,600,D01
+Z 9999 SM,Truk,500,D02
+Z 8888 SM,Motor,-5,D09
